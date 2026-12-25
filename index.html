@@ -12,7 +12,7 @@
     :root {
       --bg: #141414;
       --surface: #1C1C1E;
-      --surface-2: #242427;
+      --surface-2: #252528;
       --cream: #F7F6F2;
       --muted: #9B9994;
       --border: rgba(247, 246, 242, 0.12);
@@ -36,7 +36,7 @@
       padding-bottom: 36px;
     }
 
-    /* Sticky Topbar */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -94,11 +94,12 @@
       font-size: 11px;
     }
 
-    /* Hero Section with Animated Bottle */
+    /* Hero */
     .hero {
-      padding: 24px 16px 20px;
+      padding: 22px 16px 18px;
       border-bottom: 1px solid var(--border);
       text-align: center;
+      background: radial-gradient(circle at 50% 35%, rgba(247, 246, 242, 0.05) 0%, rgba(20, 20, 20, 0) 70%);
     }
 
     .hero-eyebrow {
@@ -110,23 +111,22 @@
       background: var(--surface);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 600;
       line-height: 1.15;
-      margin-bottom: 12px;
-      color: var(--cream);
+      margin-bottom: 10px;
     }
 
     .hero-desc {
       font-size: 13px;
       color: var(--muted);
       max-width: 440px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
     }
 
     .hero-desc em {
@@ -134,12 +134,12 @@
       font-style: italic;
     }
 
-    /* Animated Atomizer Stage */
+    /* Main Hero Atomizer */
     .atomizer-stage {
       position: relative;
       width: 190px;
-      height: 210px;
-      margin: 0 auto 10px;
+      height: 195px;
+      margin: 0 auto 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -148,9 +148,9 @@
 
     .bottle-float {
       position: relative;
-      width: 68px;
-      height: 156px;
-      animation: floatBottle 4s ease-in-out infinite;
+      width: 66px;
+      height: 152px;
+      animation: floatBottle 3.8s ease-in-out infinite;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -161,13 +161,12 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* Silver Flask Cap & Nozzle */
     .flask-cap {
-      width: 30px;
+      width: 28px;
       height: 24px;
-      background: linear-gradient(90deg, #6E6E73, #B8B8BE, #5A5A5E);
+      background: linear-gradient(90deg, #6E6E73, #C7C7CC, #5A5A5E);
       border-radius: 4px 4px 1px 1px;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.25);
       position: relative;
     }
 
@@ -182,20 +181,18 @@
     }
 
     .flask-collar {
-      width: 34px;
-      height: 8px;
-      background: linear-gradient(90deg, #525256, #9E9EA4, #48484C);
-      border-radius: 1px;
+      width: 32px;
+      height: 7px;
+      background: linear-gradient(90deg, #525256, #AEAEB2, #48484C);
     }
 
-    /* Glass Body */
     .flask-body {
-      width: 64px;
-      height: 118px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.1) 100%);
-      border: 1px solid rgba(247, 246, 242, 0.28);
+      width: 62px;
+      height: 114px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.12) 100%);
+      border: 1px solid rgba(247, 246, 242, 0.3);
       border-radius: 8px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(255,255,255,0.06);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -203,48 +200,63 @@
       overflow: hidden;
     }
 
-    /* Minimalist Label on Bottle */
+    .flask-body::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      transform: rotate(25deg);
+      animation: glassShine 4.5s infinite;
+    }
+
+    @keyframes glassShine {
+      0%, 60% { left: -60%; }
+      100% { left: 140%; }
+    }
+
     .flask-label {
-      width: 52px;
-      height: 74px;
+      width: 50px;
+      height: 70px;
       background: var(--cream);
       color: var(--bg);
       border-radius: 2px;
-      padding: 8px 4px;
+      padding: 7px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
+      z-index: 2;
     }
 
     .flask-label-brand {
       font-family: 'Cormorant Garamond', serif;
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       border-bottom: 0.5px solid rgba(20,20,20,0.25);
-      padding-bottom: 3px;
+      padding-bottom: 2px;
       width: 100%;
     }
 
     .flask-label-mid {
       font-size: 6px;
       letter-spacing: 0.08em;
-      text-transform: uppercase;
       line-height: 1.3;
     }
 
     .flask-label-vol {
-      font-size: 6.5px;
+      font-size: 6px;
       font-weight: 600;
     }
 
-    /* Mist Spray Cloud */
     .mist-cloud {
       position: absolute;
-      top: 16px;
-      left: 118px;
+      top: 14px;
+      left: 116px;
       width: 85px;
       height: 60px;
       pointer-events: none;
@@ -252,7 +264,7 @@
 
     .mist-particle {
       position: absolute;
-      background: radial-gradient(circle, rgba(247,246,242,0.75) 0%, rgba(247,246,242,0) 70%);
+      background: radial-gradient(circle, rgba(247,246,242,0.8) 0%, rgba(247,246,242,0) 70%);
       border-radius: 50%;
       opacity: 0;
     }
@@ -262,73 +274,70 @@
     }
 
     @keyframes sprayAnim {
-      0% { transform: translate(0, 0) scale(0.3); opacity: 0.9; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1.8); opacity: 0; }
+      0% { transform: translate(0, 0) scale(0.3); opacity: 0.95; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.9); opacity: 0; }
     }
 
     .tap-hint {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
     }
 
-    /* Features Grid */
+    /* Features */
     .features {
-      padding: 16px;
+      padding: 14px 16px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .feat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px 14px;
     }
 
     .feat-card h3 {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 4px;
-      color: var(--cream);
+      margin-bottom: 3px;
     }
 
     .feat-card p {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
-    /* Promo Rules Card */
+    /* Promo Card */
     .promo-box {
-      margin: 0 16px 20px;
+      margin: 0 16px 18px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
 
     .promo-box-title {
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--cream);
+      margin-bottom: 7px;
     }
 
     .promo-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
-    .promo-grid div strong {
+    .promo-grid strong {
       color: var(--cream);
       font-weight: 500;
     }
 
-    /* Catalog Section */
+    /* Catalog */
     .catalog-head {
       padding: 0 16px 12px;
     }
@@ -337,7 +346,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 26px;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .filter-tabs {
@@ -377,7 +386,7 @@
     .prod-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -386,49 +395,62 @@
 
     .prod-row {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
     }
 
-    /* Mini Bottle Icon on Card */
-    .mini-flask {
-      width: 36px;
-      height: 68px;
+    /* Animated Original Perfume Bottle Visual */
+    .orig-bottle-box {
+      width: 66px;
+      height: 88px;
       flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .mini-cap {
-      width: 14px;
-      height: 12px;
-      background: linear-gradient(90deg, #6E6E73, #B8B8BE, #5A5A5E);
-      border-radius: 2px 2px 0 0;
-    }
-
-    .mini-glass {
-      width: 32px;
-      height: 54px;
-      border: 1px solid rgba(247, 246, 242, 0.25);
-      border-radius: 4px;
-      background: rgba(255,255,255,0.04);
+      background: radial-gradient(circle at 50% 55%, rgba(255,255,255,0.08) 0%, rgba(20,20,20,0.4) 100%);
+      border: 1px solid rgba(247, 246, 242, 0.1);
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
     }
 
-    .mini-tag {
-      width: 24px;
-      height: 34px;
-      background: var(--cream);
-      color: var(--bg);
-      font-size: 6px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 1px;
+    .orig-bottle-svg {
+      width: 54px;
+      height: 76px;
+      animation: cardBottleFloat 3.4s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.65));
+      transition: transform 0.2s ease;
+    }
+
+    .orig-bottle-box:active .orig-bottle-svg {
+      transform: scale(0.92);
+    }
+
+    @keyframes cardBottleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .mini-puff {
+      position: absolute;
+      top: 12px;
+      right: 4px;
+      width: 26px;
+      height: 26px;
+      background: radial-gradient(circle, rgba(247,246,242,0.85) 0%, rgba(247,246,242,0) 70%);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .orig-bottle-box.puffing .mini-puff {
+      animation: miniPuffAnim 0.55s ease-out forwards;
+    }
+
+    @keyframes miniPuffAnim {
+      0% { transform: scale(0.2) translate(-6px, 4px); opacity: 0.95; }
+      100% { transform: scale(1.7) translate(8px, -8px); opacity: 0; }
     }
 
     .prod-info {
@@ -439,13 +461,28 @@
       font-size: 11px;
       color: var(--muted);
       letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .match-badge {
+      background: rgba(247, 246, 242, 0.1);
+      border: 1px solid rgba(247, 246, 242, 0.16);
+      color: var(--cream);
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
     }
 
     .prod-name {
       font-size: 16px;
       font-weight: 600;
       color: var(--cream);
-      margin: 1px 0 3px;
+      margin: 4px 0 4px;
     }
 
     .prod-notes {
@@ -508,7 +545,7 @@
     }
 
     .btn-add:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     /* Footer */
@@ -525,7 +562,7 @@
       color: var(--cream);
     }
 
-    /* Cart Drawer Modal */
+    /* Cart Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -692,7 +729,6 @@
       Оригинальные парфюмерные композиции от ведущих домов Швейцарии и Франции (<em>Givaudan, Luzi, Argeville</em>) в металлических спрей-атомайзерах. Стойкость до 12+ часов без жирных пятен на одежде.
     </p>
 
-    <!-- Animated Bottle -->
     <div class="atomizer-stage" id="atomizerStage" onclick="triggerSpray()">
       <div class="bottle-float">
         <div class="flask-cap"><div class="flask-nozzle"></div></div>
@@ -710,7 +746,7 @@
     <div class="tap-hint" onclick="triggerSpray()">Нажмите на флакон, чтобы протестировать распыление</div>
   </section>
 
-  <!-- 3 Key Features -->
+  <!-- Features -->
   <section class="features">
     <div class="feat-card">
       <h3>97–98% совпадение</h3>
@@ -726,7 +762,7 @@
     </div>
   </section>
 
-  <!-- Gifts & Delivery Banner -->
+  <!-- Promo -->
   <section class="promo-box">
     <div class="promo-box-title">Подарки и доставка PURE LAB:</div>
     <div class="promo-grid">
@@ -780,11 +816,11 @@
       <label class="field-label">Способ доставки *</label>
       <div class="deliv-radio selected" id="optEuro" onclick="chooseDeliv('euro')">
         <input type="radio" name="deliv" checked />
-        <span id="lblEuro">Европочта (отделение) — 6,34 BYN (бесплатно от 2 шт.)</span>
+        <span>Европочта (отделение) — 6,34 BYN (бесплатно от 2 шт.)</span>
       </div>
       <div class="deliv-radio" id="optBel" onclick="chooseDeliv('bel')">
         <input type="radio" name="deliv" />
-        <span id="lblBel">Белпочта — 5,52 BYN (бесплатно от 2 шт.)</span>
+        <span>Белпочта — 5,52 BYN (бесплатно от 2 шт.)</span>
       </div>
       <div class="deliv-radio" id="optMog" onclick="chooseDeliv('mog')">
         <input type="radio" name="deliv" />
@@ -816,7 +852,7 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style);
     }
 
-    // Generate mist particles
+    // Mist particles
     const mistCloud = document.getElementById('mistCloud');
     for (let i = 0; i < 16; i++) {
       const dot = document.createElement('div');
@@ -840,19 +876,177 @@
       stage.classList.add('spraying');
     }
 
-    // Auto-spray once on load
-    setTimeout(triggerSpray, 600);
+    setTimeout(triggerSpray, 500);
+
+    function getOriginalBottleSVG(id) {
+      switch (id) {
+        case 'PL-01':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <rect x="19" y="4" width="22" height="16" rx="1.5" fill="#2A211B" stroke="#8C6D46" stroke-width="0.8"/>
+            <rect x="25" y="20" width="10" height="4" fill="#D4AF37"/>
+            <rect x="11" y="24" width="38" height="54" rx="3" fill="url(#amberGrad)" stroke="#E6B86A" stroke-width="1"/>
+            <rect x="14" y="27" width="32" height="46" rx="1.5" fill="rgba(255,190,90,0.18)"/>
+            <text x="30" y="47" text-anchor="middle" fill="#FFF3D6" font-size="6.5" font-family="serif" font-weight="bold">THE ONE</text>
+            <text x="30" y="55" text-anchor="middle" fill="#F3D08A" font-size="4.2" letter-spacing="0.8">D&amp;G</text>
+            <defs>
+              <linearGradient id="amberGrad" x1="11" y1="24" x2="49" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D97724"/>
+                <stop offset="0.5" stop-color="#9A4411"/>
+                <stop offset="1" stop-color="#4A1D05"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        case 'PL-02':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <path d="M23 5H37L39 16H21L23 5Z" fill="#1C1C1E" stroke="#777" stroke-width="0.8"/>
+            <rect x="25" y="16" width="10" height="5" fill="#C7C7CC"/>
+            <path d="M13 24C13 21 17 21 30 21C43 21 47 21 47 24V74C47 76.5 45 78 42 78H18C15 78 13 76.5 13 74V24Z" fill="url(#aventusGlass)" stroke="#A1A1AA" stroke-width="0.9"/>
+            <path d="M13 42H47V74C47 76.5 45 78 42 78H18C15 78 13 76.5 13 74V42Z" fill="#18181B"/>
+            <rect x="17" y="46" width="26" height="20" rx="1" fill="#F4F4F5"/>
+            <text x="30" y="55" text-anchor="middle" fill="#18181B" font-size="5" font-family="serif" font-weight="bold">CREED</text>
+            <text x="30" y="61.5" text-anchor="middle" fill="#3F3F46" font-size="4.2" letter-spacing="0.5">AVENTUS</text>
+            <defs>
+              <linearGradient id="aventusGlass" x1="13" y1="21" x2="47" y2="45" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E4E4E7" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#71717A" stop-opacity="0.25"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        case 'PL-03':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <rect x="21" y="5" width="18" height="17" rx="2" fill="#18181B" stroke="#52525B" stroke-width="0.8"/>
+            <line x1="21" y1="9" x2="39" y2="9" stroke="#3F3F46" stroke-width="0.7"/>
+            <line x1="21" y1="13" x2="39" y2="13" stroke="#3F3F46" stroke-width="0.7"/>
+            <line x1="21" y1="17" x2="39" y2="17" stroke="#3F3F46" stroke-width="0.7"/>
+            <rect x="15" y="22" width="30" height="56" rx="6" fill="url(#sauvageBlue)" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="0.9"/>
+            <text x="30" y="47" text-anchor="middle" fill="#F8FAFC" font-size="5.2" letter-spacing="0.9" font-weight="600">SAUVAGE</text>
+            <text x="30" y="55" text-anchor="middle" fill="#93C5FD" font-size="4.2" letter-spacing="1">DIOR</text>
+            <defs>
+              <linearGradient id="sauvageBlue" x1="30" y1="22" x2="30" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#090D16"/>
+                <stop offset="0.55" stop-color="#1E3A8A"/>
+                <stop offset="1" stop-color="#60A5FA" stop-opacity="0.75"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        case 'PL-04':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <rect x="13" y="4" width="34" height="34" rx="2" fill="url(#woodCap)" stroke="#574132" stroke-width="0.9"/>
+            <line x1="18" y1="4" x2="18" y2="38" stroke="#1F1610" stroke-opacity="0.45" stroke-width="1"/>
+            <line x1="27" y1="4" x2="27" y2="38" stroke="#1F1610" stroke-opacity="0.35" stroke-width="0.8"/>
+            <line x1="39" y1="4" x2="39" y2="38" stroke="#1F1610" stroke-opacity="0.45" stroke-width="1"/>
+            <rect x="14" y="38" width="32" height="40" rx="2" fill="#1C1917" stroke="#78716C" stroke-width="0.9"/>
+            <rect x="18" y="45" width="24" height="24" fill="#F5F5F4"/>
+            <text x="30" y="55" text-anchor="middle" fill="#1C1917" font-size="4.5" font-weight="bold">BLACK</text>
+            <text x="30" y="61" text-anchor="middle" fill="#1C1917" font-size="4.5" font-weight="bold">AFGANO</text>
+            <defs>
+              <linearGradient id="woodCap" x1="13" y1="4" x2="47" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4A3525"/>
+                <stop offset="0.5" stop-color="#2E2016"/>
+                <stop offset="1" stop-color="#1C120C"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        case 'PL-05':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <polygon points="21,6 39,6 42,19 18,19" fill="url(#tygarGold)" stroke="#FDE68A" stroke-width="0.8"/>
+            <rect x="22" y="19" width="16" height="4" fill="#B45309"/>
+            <polygon points="16,23 44,23 48,32 48,70 43,78 17,78 12,70 12,32" fill="url(#tygarBody)" stroke="#F59E0B" stroke-width="0.9"/>
+            <circle cx="30" cy="50" r="11" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="0.8"/>
+            <text x="30" y="51.5" text-anchor="middle" fill="#FEF3C7" font-size="5" font-family="serif" font-weight="bold">TYGAR</text>
+            <defs>
+              <linearGradient id="tygarGold" x1="18" y1="6" x2="42" y2="19" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#92400E"/>
+                <stop offset="0.5" stop-color="#F59E0B"/>
+                <stop offset="1" stop-color="#78350F"/>
+              </linearGradient>
+              <linearGradient id="tygarBody" x1="12" y1="23" x2="48" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#78350F"/>
+                <stop offset="0.5" stop-color="#D97706"/>
+                <stop offset="1" stop-color="#451A03"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        case 'PL-06':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <rect x="21" y="5" width="18" height="16" rx="1" fill="#D4AF37" stroke="#FEF08A" stroke-width="0.7"/>
+            <rect x="24" y="21" width="12" height="4" fill="#18181B"/>
+            <rect x="13" y="25" width="34" height="53" rx="2" fill="rgba(255, 237, 213, 0.22)" stroke="#FDBA74" stroke-width="0.9"/>
+            <rect x="18" y="33" width="24" height="36" fill="#FFF7ED" stroke="#D4AF37" stroke-width="0.8"/>
+            <text x="30" y="47" text-anchor="middle" fill="#18181B" font-size="4.4" font-weight="bold">FLEUR</text>
+            <text x="30" y="53" text-anchor="middle" fill="#18181B" font-size="4.1">NARCOTIQUE</text>
+            <text x="30" y="62" text-anchor="middle" fill="#9A3412" font-size="3.6" letter-spacing="0.5">EX NIHILO</text>
+          </svg>`;
+
+        case 'PL-07':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <rect x="22" y="5" width="16" height="16" rx="1.5" fill="url(#floraGold)" stroke="#FEF08A" stroke-width="0.7"/>
+            <rect x="25" y="21" width="10" height="4" fill="#CA8A04"/>
+            <rect x="14" y="25" width="32" height="53" rx="3" fill="#F9A8D4" stroke="#FBCFE8" stroke-width="1"/>
+            <rect x="18" y="34" width="24" height="34" rx="1.5" fill="#FFF1F2" stroke="#F472B6" stroke-width="0.7"/>
+            <text x="30" y="48" text-anchor="middle" fill="#831843" font-size="5" font-family="serif" font-weight="bold">FLORA</text>
+            <text x="30" y="55" text-anchor="middle" fill="#9D174D" font-size="3.8" letter-spacing="0.6">GUCCI</text>
+            <defs>
+              <linearGradient id="floraGold" x1="22" y1="5" x2="38" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#CA8A04"/>
+                <stop offset="0.5" stop-color="#FDE047"/>
+                <stop offset="1" stop-color="#A16207"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        case 'PL-08':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <path d="M21 5L39 9V20H21V5Z" fill="#09090B" stroke="#52525B" stroke-width="0.8"/>
+            <rect x="23" y="20" width="14" height="5" fill="#EAB308"/>
+            <rect x="14" y="25" width="32" height="53" rx="2.5" fill="url(#libreAmber)" stroke="#FDE047" stroke-width="0.9"/>
+            <path d="M14 42H46M22 33L30 48L38 33M30 48V64" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="libreAmber" x1="14" y1="25" x2="46" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE68A" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#D97706" stop-opacity="0.45"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        case 'PL-09':
+          return `<svg class="orig-bottle-svg" viewBox="0 0 60 84" fill="none">
+            <rect x="21" y="5" width="18" height="16" rx="1.5" fill="url(#brGold)" stroke="#FEF08A" stroke-width="0.8"/>
+            <rect x="24" y="21" width="12" height="4" fill="#CA8A04"/>
+            <rect x="12" y="25" width="36" height="53" rx="3" fill="rgba(255,255,255,0.14)" stroke="#F7F6F2" stroke-opacity="0.55" stroke-width="1"/>
+            <rect x="17" y="33" width="26" height="36" rx="1" fill="#991B1B" stroke="#FACC15" stroke-width="0.9"/>
+            <text x="30" y="46" text-anchor="middle" fill="#FEF08A" font-size="4.3" font-family="serif" font-weight="bold">BACCARAT</text>
+            <text x="30" y="52.5" text-anchor="middle" fill="#FEF08A" font-size="4.3" font-family="serif">ROUGE</text>
+            <text x="30" y="61" text-anchor="middle" fill="#FFF" font-size="5.5" font-weight="bold">540</text>
+            <defs>
+              <linearGradient id="brGold" x1="21" y1="5" x2="39" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#B45309"/>
+                <stop offset="0.5" stop-color="#FDE047"/>
+                <stop offset="1" stop-color="#92400E"/>
+              </linearGradient>
+            </defs>
+          </svg>`;
+
+        default:
+          return '';
+      }
+    }
 
     const AROMAS = [
-      { id: 'PL-01', name: 'D&G The One', cat: 'male', notes: 'Грейпфрут, кардамон, имбирь, табак, амбра, кедр', prices: { 10: 35, 30: 80, 50: 120 } },
-      { id: 'PL-02', name: 'Creed Aventus', cat: 'male', notes: 'Ананас, бергамот, черная смородина, береза, дубовый мох', prices: { 10: 40, 30: 100, 50: 145 } },
-      { id: 'PL-03', name: 'Christian Dior Sauvage', cat: 'male', notes: 'Калабрийский бергамот, сычуаньский перец, лаванда, амброксан', prices: { 10: 40, 30: 100, 50: 140 } },
-      { id: 'PL-04', name: 'Nasomatto Black Afgano', cat: 'unisex', notes: 'Зеленые ноты, смолы, кофе, табак, уд, ладан', prices: { 10: 45, 30: 115, 50: 160 } },
-      { id: 'PL-05', name: 'Bvlgari Tygar', cat: 'male', notes: 'Искрящийся грейпфрут, имбирь, амброксан, мускус, ветивер', prices: { 10: 50, 30: 120, 50: 175 } },
-      { id: 'PL-06', name: 'Ex Nihilo Fleur Narcotique', cat: 'unisex', notes: 'Личи, бергамот, персик, пион, жасмин, мускус', prices: { 10: 35, 30: 80, 50: 120 } },
-      { id: 'PL-07', name: 'Gucci Flora Gorgeous Gardenia', cat: 'female', notes: 'Цветок груши, красные ягоды, белая гардения, тростниковый сахар', prices: { 10: 30, 30: 70, 50: 100 } },
-      { id: 'PL-08', name: 'YSL Libre', cat: 'female', notes: 'Лаванда, мандарин, жасмин, мадагаскарская ваниль, амбра', prices: { 10: 30, 30: 70, 50: 100 } },
-      { id: 'PL-09', name: 'MFK Baccarat Rouge 540', cat: 'unisex', notes: 'Шафран, жасмин, древесный янтарь, серая амбра, еловая смола', prices: { 10: 35, 30: 85, 50: 125 } }
+      { id: 'PL-01', name: 'D&G The One', cat: 'male', match: '97%', notes: 'Грейпфрут, кардамон, имбирь, табак, амбра, кедр', prices: { 10: 35, 30: 80, 50: 120 } },
+      { id: 'PL-02', name: 'Creed Aventus', cat: 'male', match: '98%', notes: 'Ананас, бергамот, черная смородина, береза, дубовый мох', prices: { 10: 40, 30: 100, 50: 145 } },
+      { id: 'PL-03', name: 'Christian Dior Sauvage', cat: 'male', match: '98%', notes: 'Калабрийский бергамот, сычуаньский перец, лаванда, амброксан', prices: { 10: 40, 30: 100, 50: 140 } },
+      { id: 'PL-04', name: 'Nasomatto Black Afgano', cat: 'unisex', match: '97%', notes: 'Зеленые ноты, смолы, кофе, табак, уд, ладан', prices: { 10: 45, 30: 115, 50: 160 } },
+      { id: 'PL-05', name: 'Bvlgari Tygar', cat: 'male', match: '98%', notes: 'Искрящийся грейпфрут, имбирь, амброксан, мускус, ветивер', prices: { 10: 50, 30: 120, 50: 175 } },
+      { id: 'PL-06', name: 'Ex Nihilo Fleur Narcotique', cat: 'unisex', match: '98%', notes: 'Личи, бергамот, персик, пион, жасмин, мускус', prices: { 10: 35, 30: 80, 50: 120 } },
+      { id: 'PL-07', name: 'Gucci Flora Gorgeous Gardenia', cat: 'female', match: '97%', notes: 'Цветок груши, красные ягоды, белая гардения, тростниковый сахар', prices: { 10: 30, 30: 70, 50: 100 } },
+      { id: 'PL-08', name: 'YSL Libre', cat: 'female', match: '97%', notes: 'Лаванда, мандарин, жасмин, мадагаскарская ваниль, амбра', prices: { 10: 30, 30: 70, 50: 100 } },
+      { id: 'PL-09', name: 'MFK Baccarat Rouge 540', cat: 'unisex', match: '98%', notes: 'Шафран, жасмин, древесный янтарь, серая амбра, еловая смола', prices: { 10: 35, 30: 85, 50: 125 } }
     ];
 
     const activeVol = {};
@@ -860,10 +1054,9 @@
 
     let filterCat = 'all';
     let cart = [];
-    let delivType = 'euro'; // 'euro' | 'bel' | 'mog'
+    let delivType = 'euro';
     let giftChoices = [];
 
-    // Autofill user data from Telegram
     if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
       const u = tg.initDataUnsafe.user;
       const nameStr = [u.first_name, u.last_name].filter(Boolean).join(' ');
@@ -875,23 +1068,36 @@
       return vol === 10 ? 1 : (vol === 30 ? 2 : 3);
     }
 
+    function puffCardBottle(el) {
+      vibro('light');
+      el.classList.remove('puffing');
+      void el.offsetWidth;
+      el.classList.add('puffing');
+    }
+
     function renderCatalog() {
       const container = document.getElementById('catalogList');
       const items = AROMAS.filter(a => filterCat === 'all' || a.cat === filterCat);
 
-      container.innerHTML = items.map(a => {
+      container.innerHTML = items.map((a, idx) => {
         const v = activeVol[a.id];
         const price = a.prices[v];
         const gCount = getGiftsPerBottle(v);
+        const animDelay = (idx * 0.25).toFixed(2);
         return `
           <div class="prod-card">
             <div class="prod-row">
-              <div class="mini-flask">
-                <div class="mini-cap"></div>
-                <div class="mini-glass"><div class="mini-tag">${a.id}</div></div>
+              <div class="orig-bottle-box" onclick="puffCardBottle(this)" title="Нажмите для распыления">
+                <div style="animation-delay: ${animDelay}s; display:flex;">
+                  ${getOriginalBottleSVG(a.id)}
+                </div>
+                <div class="mini-puff"></div>
               </div>
               <div class="prod-info">
-                <div class="prod-code">${a.id} • Extrait de Parfum</div>
+                <div class="prod-code">
+                  <span>${a.id}</span>
+                  <span class="match-badge">Схожесть ${a.match}</span>
+                </div>
                 <div class="prod-name">${a.name}</div>
                 <div class="prod-notes">${a.notes}</div>
               </div>
@@ -974,7 +1180,6 @@
         `).join('');
       }
 
-      // Gifts selector
       const giftBlock = document.getElementById('giftBlock');
       if (giftsTotal > 0) {
         giftBlock.style.display = 'block';
@@ -993,7 +1198,6 @@
         giftBlock.style.display = 'none';
       }
 
-      // Delivery cost
       const freeShip = totalQty >= 2;
       let shipCost = 0;
       if (totalQty > 0 && !freeShip) {
