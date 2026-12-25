@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PURE LAB — Концентрированная парфюмерия (Беларусь)</title>
+<script src="https://telegram.org"></script>
+<style>
+  :root {
+    --bg: #111111;
+    --card: #1A1A1A;
+    --light: #F7F6F2;
+    --text: #EAEAEA;
+    --muted: #9A9A9A;
+    --accent: #D4AF37;
+    --border: rgba(255,255,255,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
+
+  @keyframes floatBottle {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(0, -6px, 0) rotate(2deg); }
+  }
+  @keyframes floatMiniBottle {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -4px, 0); }
+  }
+  @keyframes sprayMist {
+    0%, 15% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.3); }
+    35% { opacity: 0.85; transform: translate3d(40px, -10px, 0) scale(1.4); }
+    75%, 100% { opacity: 0; transform: translate3d(105px, -25px, 0) scale(2.4); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+  }
+  @keyframes puffMini {
+    0% { opacity: 0.95; transform: scale(0.2) translate(-4px, 4px); }
+    100% { opacity: 0; transform: scale(1.8) translate(10px, -10px); }
+  }
+
+  header { position: sticky; top: 0; z-index: 100; background: rgba(17,17,17,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+  .nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-title { font-weight: 700; font-size: 18px; letter-spacing: 3px; color: #fff; }
+  .brand-sub { font-size: 9px; letter-spacing: 2px; color: var(--muted); }
+  .cart-btn { background: var(--light); color: #111; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .cart-btn:active { transform: scale(0.95); }
+  .cart-count { background: #111; color: #fff; padding: 2px 7px; border-radius: 12px; font-size: 12px; }
+
+  .hero { position: relative; max-width: 1100px; margin: 0 auto; padding: 45px 20px 30px; text-align: center; }
+  .hero-glow { position: absolute; top: 20px; left: 50%; margin-left: -150px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(212,175,55,0.28) 0%, transparent 70%); border-radius: 50%; pointer-events: none; animation: glowPulse 5s ease-in-out infinite; }
+  .badge { position: relative; display: inline-block; border: 1px solid rgba(212,175,55,0.4); background: rgba(212,175,55,0.08); padding: 6px 14px; border-radius: 20px; font-size: 12px; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 16px; text-transform: uppercase; }
+  .hero h1 { position: relative; font-size: clamp(26px, 5vw, 44px); font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; color: #fff; }
+  .hero p { position: relative; max-width: 660px; margin: 0 auto 24px; color: #BDBDBD; font-size: 15.5px; }
+
+  .hero-atomizer { position: relative; width: 220px; height: 130px; margin: 0 auto 26px; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; cursor: pointer; }
+  .hero-bottle { animation: floatBottle 3s ease-in-out infinite; will-change: transform; }
+  .hero-mist { position: absolute; top: 32px; left: 52%; width: 60px; height: 40px; background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(212,175,55,0.2) 60%, transparent 100%); border-radius: 50%; filter: blur(4px); pointer-events: none; animation: sprayMist 3s ease-out infinite; will-change: transform, opacity; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 960px; margin: 0 auto; text-align: left; }
+  .feat-box { background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 12px; }
+  .feat-box h3 { font-size: 14px; color: #fff; margin-bottom: 6px; }
+  .feat-box p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .promo-banner { max-width: 1100px; margin: 18px auto 30px; padding: 0 20px; }
+  .promo-inner { background: linear-gradient(135deg, #222 0%, #161616 100%); border: 1px solid rgba(212,175,55,0.35); border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .promo-list { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
+  .promo-item span { color: var(--accent); font-weight: 700; }
+
+  .catalog-sec { max-width: 1100px; margin: 0 auto; padding: 15px 20px 60px; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 24px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; }
+  .filter-btn.active { background: var(--light); color: #111; font-weight: 600; border-color: var(--light); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .product { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; contain: layout style; }
+
+  .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .p-code { font-weight: 700; font-size: 13px; letter-spacing: 1px; color: var(--accent); }
+  .p-match { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 10px; background: rgba(124,252,0,0.12); color: #90EE90; border: 1px solid rgba(124,252,0,0.25); }
+
+  .p-mid { display: flex; gap: 14px; align-items: center; background: #131313; padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.04); }
+  .bottle-wrap { position: relative; width: 52px; height: 74px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .b-svg { width: 48px; height: 70px; animation: floatMiniBottle 3.2s ease-in-out infinite; will-change: transform; }
+  .mini-spray { position: absolute; top: 8px; right: -4px; width: 24px; height: 24px; background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(212,175,55,0.25) 60%, transparent 100%); border-radius: 50%; opacity: 0; pointer-events: none; }
+  .bottle-wrap.puff .mini-spray { animation: puffMini 0.55s ease-out forwards; }
+
+  .p-cat { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .p-name { font-size: 16px; font-weight: 700; color: #fff; margin: 2px 0; line-height: 1.25; }
+  .p-fac { font-size: 11px; color: var(--accent); }
+  .p-notes { font-size: 13px; color: var(--muted); margin-bottom: 16px; min-height: 38px; }
+
+  .vol-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 16px; }
+  .vol-btn { background: #121212; border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; text-align: center; outline: none; }
+  .vol-btn.active { border-color: var(--light); background: rgba(247,246,242,0.14); color: #fff; font-weight: 600; }
+
+  .p-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+  .p-price { font-size: 20px; font-weight: 700; color: #fff; min-width: 115px; font-variant-numeric: tabular-nums; }
+  .p-puffs { font-size: 11px; color: var(--muted); display: block; font-weight: 400; }
+  .add-btn { background: var(--light); color: #111; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .add-btn:active { transform: scale(0.95); }
+  .add-btn.added { background: #90EE90; color: #111; }
+
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 200; justify-content: center; align-items: center; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-box { background: #181818; border: 1px solid var(--border); width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 24px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .del-btn { background: none; border: none; color: #ff6b6b; cursor: pointer; font-size: 13px; margin-left: 10px; }
+  .bonus-box { background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); padding: 12px; border-radius: 10px; margin: 14px 0; font-size: 13px; }
+
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .form-group input, .form-group select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #111; color: #fff; font-size: 14px; }
+  .submit-btn { width: 100%; background: var(--light); color: #111; border: none; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 8px; }
+
+  footer { border-top: 1px solid var(--border); padding: 30px 20px; text-align: center; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg width="24" height="30" viewBox="0 0 100 130">
+        <g stroke="#F7F6F2" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="34" y="8" width="32" height="20" rx="2"/>
+          <rect x="42" y="28" width="16" height="12"/>
+          <rect x="16" y="40" width="68" height="82" rx="8"/>
+        </g>
+      </svg>
+      <div>
+        <div class="brand-title">PURE LAB</div>
+        <div class="brand-sub">SWITZERLAND • FRANCE</div>
+      </div>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      Корзина <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge">Extrait de Parfum • Доставка по всей Беларуси</div>
+  <h1>Концентрированная парфюмерия на европейском сырье</h1>
+  <p>Оригинальные парфюмерные композиции от ведущих домов Швейцарии и Франции (<i>Givaudan, Luzi, Argeville</i>) в металлических спрей-атомайзерах. Стойкость до 12+ часов без жирных пятен на одежде.</p>
+
+  <div class="hero-atomizer" onclick="haptic('medium')">
+    <div class="hero-mist"></div>
+    <svg class="hero-bottle" width="46" height="96" viewBox="0 0 70 160">
+      <rect x="23" y="8" width="24" height="28" rx="3" fill="#2A2A2D" stroke="#D4AF37" stroke-width="1.5"/>
+      <rect x="28" y="36" width="14" height="10" fill="#D4AF37"/>
+      <rect x="16" y="46" width="38" height="106" rx="6" fill="#18181A" stroke="#777" stroke-width="1.5"/>
+      <text x="35" y="95" fill="#FFF" font-size="8" font-family="Arial" font-weight="bold" text-anchor="middle">PURE</text>
+      <text x="35" y="106" fill="#D4AF37" font-size="7" font-family="Arial" text-anchor="middle">LAB</text>
+    </svg>
+  </div>
+
+  <div class="features">
+    <div class="feat-box">
+      <h3>97–98% совпадение</h3>
+      <p>Точная пирамида раскрытия благодаря оригинальным маслам Givaudan и Luzi.</p>
+    </div>
+    <div class="feat-box">
+      <h3>Классическая парфюмерная вода</h3>
+      <p>Мелкодисперсное распыление облаком — высыхает чисто и не портит светлую одежду.</p>
+    </div>
+    <div class="feat-box">
+      <h3>От 150 распылений в 10 мл</h3>
+      <p>Одного металлического спрея хватает на 1,5–2 месяца ежедневного использования.</p>
+    </div>
+  </div>
+</section>
+
+<div class="promo-banner">
+  <div class="promo-inner">
+    <div style="font-weight:700; color:#fff;">Подарки и доставка PURE LAB:</div>
+    <div class="promo-list">
+      <div class="promo-item"><span>10 мл</span> → пробник 1 мл в подарок</div>
+      <div class="promo-item"><span>30 мл</span> → 2 пробника по 1 мл</div>
+      <div class="promo-item"><span>50 мл</span> → 3 пробника по 1 мл</div>
+      <div class="promo-item"><span>От 2 флаконов</span> → бесплатная доставка по РБ</div>
+    </div>
+  </div>
+</div>
+
+<section class="catalog-sec">
+  <div class="sec-head">
+    <h2 style="color:#fff;">Каталог ароматов</h2>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCat('all', this)">Все (9)</button>
+      <button class="filter-btn" onclick="filterCat('female', this)">Женские</button>
+      <button class="filter-btn" onclick="filterCat('male', this)">Мужские</button>
+      <button class="filter-btn" onclick="filterCat('unisex', this)">Унисекс</button>
+    </div>
+  </div>
+  <div class="grid" id="catalogGrid"></div>
+</section>
+
+<footer>
+  <p style="color:#fff; font-weight:600; margin-bottom:6px;">PURE LAB • Концентрированная парфюмерия в Беларуси</p>
+  <p>Отправка Европочтой и Белпочтой в течение 1–3 дней • Связь в Telegram / Instagram: <b>@purelab.by</b></p>
+</footer>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this) toggleCart()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 style="color:#fff;">Ваш заказ</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="bonus-box" id="bonusInfo"></div>
+    <div style="font-size:18px; font-weight:700; color:#fff; margin-bottom:16px;" id="cartTotal">Итого: 0 BYN</div>
+
+    <form onsubmit="sendOrder(event)">
+      <div class="form-group">
+        <label>Ваше ФИО *</label>
+        <input type="text" id="custName" required placeholder="Иванов Иван Иванович">
+      </div>
+      <div class="form-group">
+        <label>Телефон или ник в Telegram / Instagram *</label>
+        <input type="text" id="custPhone" required placeholder="+375 (29) ... или @ник">
+      </div>
+      <div class="form-group">
+        <label>Способ доставки *</label>
+        <select id="custDelivery" onchange="renderCart()">
+          <option value="evropochta">Европочта (отделение) — 6,34 BYN (бесплатно от 2 шт.)</option>
+          <option value="belpochta">Белпочта — 5,52 BYN (бесплатно от 2 шт.)</option>
+          <option value="mogilev">Самовывоз / передача в Могилеве — 0 BYN</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Город и точный адрес / номер отделения Европочты *</label>
+        <input type="text" id="custAddress" required placeholder="г. Минск, отделение Европочты №...">
+      </div>
+      <button type="submit" class="submit-btn">Оформить заказ</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  if (tg.setHeaderColor) tg.setHeaderColor('#111111');
+  if (tg.setBackgroundColor) tg.setBackgroundColor('#111111');
+}
+
+function haptic(style = 'light') {
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style);
+}
+
+if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+  const u = tg.initDataUnsafe.user;
+  const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ');
+  if (fullName) document.getElementById('custName').value = fullName;
+  if (u.username) document.getElementById('custPhone').value = '@' + u.username;
+}
+
+function getOriginalBottleSVG(code, delay) {
+  const st = `style="animation-delay:${delay}s"`;
+  switch (code) {
+    case 'PL-01':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <rect x="19" y="4" width="22" height="16" rx="1.5" fill="#2A211B" stroke="#8C6D46" stroke-width="0.9"/>
+        <rect x="25" y="20" width="10" height="4" fill="#D4AF37"/>
+        <rect x="11" y="24" width="38" height="54" rx="3" fill="url(#g01)" stroke="#E6B86A" stroke-width="1"/>
+        <text x="30" y="48" text-anchor="middle" fill="#FFF3D6" font-size="6.2" font-family="serif" font-weight="bold">THE ONE</text>
+        <text x="30" y="56" text-anchor="middle" fill="#F3D08A" font-size="4.2">D&amp;G</text>
+        <defs><linearGradient id="g01" x1="11" y1="24" x2="49" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#D97724"/><stop offset="0.55" stop-color="#9A4411"/><stop offset="1" stop-color="#4A1D05"/></linearGradient></defs>
+      </svg>`;
+    case 'PL-02':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <path d="M23 5H37L39 16H21L23 5Z" fill="#1C1C1E" stroke="#888" stroke-width="0.8"/>
+        <rect x="25" y="16" width="10" height="5" fill="#C7C7CC"/>
+        <path d="M13 24C13 21 17 21 30 21C43 21 47 21 47 24V74C47 76.5 45 78 42 78H18C15 78 13 76.5 13 74V24Z" fill="rgba(228,228,231,0.35)" stroke="#A1A1AA" stroke-width="0.9"/>
+        <path d="M13 42H47V74C47 76.5 45 78 42 78H18C15 78 13 76.5 13 74V42Z" fill="#18181B"/>
+        <rect x="17" y="46" width="26" height="20" rx="1" fill="#F4F4F5"/>
+        <text x="30" y="55" text-anchor="middle" fill="#18181B" font-size="5" font-family="serif" font-weight="bold">CREED</text>
+        <text x="30" y="61.5" text-anchor="middle" fill="#3F3F46" font-size="4.2">AVENTUS</text>
+      </svg>`;
+    case 'PL-03':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <rect x="21" y="5" width="18" height="17" rx="2" fill="#18181B" stroke="#52525B" stroke-width="0.8"/>
+        <line x1="21" y1="10" x2="39" y2="10" stroke="#3F3F46" stroke-width="0.7"/>
+        <line x1="21" y1="15" x2="39" y2="15" stroke="#3F3F46" stroke-width="0.7"/>
+        <rect x="15" y="22" width="30" height="56" rx="6" fill="url(#g03)" stroke="#60A5FA" stroke-opacity="0.5" stroke-width="0.9"/>
+        <text x="30" y="47" text-anchor="middle" fill="#F8FAFC" font-size="5.2" font-weight="600">SAUVAGE</text>
+        <text x="30" y="55" text-anchor="middle" fill="#93C5FD" font-size="4.2">DIOR</text>
+        <defs><linearGradient id="g03" x1="30" y1="22" x2="30" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#090D16"/><stop offset="0.55" stop-color="#1E3A8A"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.8"/></linearGradient></defs>
+      </svg>`;
+    case 'PL-04':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <rect x="13" y="4" width="34" height="34" rx="2" fill="url(#g04)" stroke="#6B4F3B" stroke-width="0.9"/>
+        <line x1="20" y1="4" x2="20" y2="38" stroke="#1F1610" stroke-opacity="0.5" stroke-width="1"/>
+        <line x1="38" y1="4" x2="38" y2="38" stroke="#1F1610" stroke-opacity="0.5" stroke-width="1"/>
+        <rect x="14" y="38" width="32" height="40" rx="2" fill="#1C1917" stroke="#78716C" stroke-width="0.9"/>
+        <rect x="18" y="45" width="24" height="24" fill="#F5F5F4"/>
+        <text x="30" y="55" text-anchor="middle" fill="#1C1917" font-size="4.5" font-weight="bold">BLACK</text>
+        <text x="30" y="61" text-anchor="middle" fill="#1C1917" font-size="4.5" font-weight="bold">AFGANO</text>
+        <defs><linearGradient id="g04" x1="13" y1="4" x2="47" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#4A3525"/><stop offset="0.5" stop-color="#2E2016"/><stop offset="1" stop-color="#1C120C"/></linearGradient></defs>
+      </svg>`;
+    case 'PL-05':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <polygon points="21,6 39,6 42,19 18,19" fill="#D97706" stroke="#FDE68A" stroke-width="0.8"/>
+        <rect x="22" y="19" width="16" height="4" fill="#B45309"/>
+        <polygon points="16,23 44,23 48,32 48,70 43,78 17,78 12,70 12,32" fill="url(#g05)" stroke="#F59E0B" stroke-width="0.9"/>
+        <circle cx="30" cy="50" r="11" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="30" y="51.5" text-anchor="middle" fill="#FEF3C7" font-size="5" font-family="serif" font-weight="bold">TYGAR</text>
+        <defs><linearGradient id="g05" x1="12" y1="23" x2="48" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#78350F"/><stop offset="0.5" stop-color="#D97706"/><stop offset="1" stop-color="#451A03"/></linearGradient></defs>
+      </svg>`;
+    case 'PL-06':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <rect x="21" y="5" width="18" height="16" rx="1" fill="#D4AF37" stroke="#FEF08A" stroke-width="0.7"/>
+        <rect x="24" y="21" width="12" height="4" fill="#18181B"/>
+        <rect x="13" y="25" width="34" height="53" rx="2" fill="rgba(255,237,213,0.22)" stroke="#FDBA74" stroke-width="0.9"/>
+        <rect x="18" y="33" width="24" height="36" fill="#FFF7ED" stroke="#D4AF37" stroke-width="0.8"/>
+        <text x="30" y="47" text-anchor="middle" fill="#18181B" font-size="4.4" font-weight="bold">FLEUR</text>
+        <text x="30" y="53" text-anchor="middle" fill="#18181B" font-size="4">NARCOTIQUE</text>
+        <text x="30" y="62" text-anchor="middle" fill="#9A3412" font-size="3.6">EX NIHILO</text>
+      </svg>`;
+    case 'PL-07':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <rect x="22" y="5" width="16" height="16" rx="1.5" fill="#EAB308" stroke="#FEF08A" stroke-width="0.7"/>
+        <rect x="25" y="21" width="10" height="4" fill="#CA8A04"/>
+        <rect x="14" y="25" width="32" height="53" rx="3" fill="#F9A8D4" stroke="#FBCFE8" stroke-width="1"/>
+        <rect x="18" y="34" width="24" height="34" rx="1.5" fill="#FFF1F2" stroke="#F472B6" stroke-width="0.7"/>
+        <text x="30" y="48" text-anchor="middle" fill="#831843" font-size="5" font-family="serif" font-weight="bold">FLORA</text>
+        <text x="30" y="55" text-anchor="middle" fill="#9D174D" font-size="3.8">GUCCI</text>
+      </svg>`;
+    case 'PL-08':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <path d="M21 5L39 9V20H21V5Z" fill="#09090B" stroke="#52525B" stroke-width="0.8"/>
+        <rect x="23" y="20" width="14" height="5" fill="#EAB308"/>
+        <rect x="14" y="25" width="32" height="53" rx="2.5" fill="rgba(253,230,138,0.45)" stroke="#FDE047" stroke-width="0.9"/>
+        <path d="M14 42H46M22 33L30 48L38 33M30 48V64" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    case 'PL-09':
+      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+        <rect x="21" y="5" width="18" height="16" rx="1.5" fill="#D4AF37" stroke="#FEF08A" stroke-width="0.8"/>
+        <rect x="24" y="21" width="12" height="4" fill="#CA8A04"/>
+        <rect x="12" y="25" width="36" height="53" rx="3" fill="rgba(255,255,255,0.16)" stroke="#F7F6F2" stroke-opacity="0.55" stroke-width="1"/>
+        <rect x="17" y="33" width="26" height="36" rx="1" fill="#991B1B" stroke="#FACC15" stroke-width="0.9"/>
+        <text x="30" y="46" text-anchor="middle" fill="#FEF08A" font-size="4.3" font-family="serif" font-weight="bold">BACCARAT</text>
+        <text x="30" y="52.5" text-anchor="middle" fill="#FEF08A" font-size="4.3" font-family="serif">ROUGE</text>
+        <text x="30" y="61" text-anchor="middle" fill="#FFF" font-size="5.5" font-weight="bold">540</text>
+      </svg>`;
+    default:
+      return '';
+  }
+}
+
+const products = [
+  { code: 'PL-01', match: '97%', fac: 'Luzi (Швейцария)', name: 'По мотивам D&G The One', cat: 'male', catLabel: 'Мужской', notes: 'Грейпфрут, кориандр, кардамон, имбирь, табак и теплая амбра', prices: {10: 35, 30: 80, 50: 120} },
+  { code: 'PL-02', match: '98%', fac: 'Luzi (Швейцария)', name: 'По мотивам Creed Aventus', cat: 'male', catLabel: 'Мужской', notes: 'Ананас, бергамот, черная смородина, дымная береза и дубовый мох', prices: {10: 40, 30: 100, 50: 145} },
+  { code: 'PL-03', match: '98%', fac: 'Luzi (Швейцария)', name: 'По мотивам Dior Sauvage', cat: 'male', catLabel: 'Мужской', notes: 'Калабрийский бергамот, сычуаньский перец, лаванда и чистый амброксан', prices: {10: 40, 30: 100, 50: 140} },
+  { code: 'PL-04', match: '97%', fac: 'Luzi (Швейцария)', name: 'По мотивам Nasomatto Black Afgano', cat: 'unisex', catLabel: 'Унисекс', notes: 'Зеленые ноты, смолы, древесина, табак, кофе, ладан и темный уд', prices: {10: 45, 30: 115, 50: 160} },
+  { code: 'PL-05', match: '97%', fac: 'Luzi (Швейцария)', name: 'По мотивам Bvlgari Tygar', cat: 'unisex', catLabel: 'Унисекс', notes: 'Сочный грейпфрут, имбирь, амбретта и глубокий древесно-амбровый шлейф', prices: {10: 50, 30: 120, 50: 175} },
+  { code: 'PL-06', match: '98%', fac: 'Luzi (Швейцария)', name: 'По мотивам Ex Nihilo Fleur Narcotique', cat: 'female', catLabel: 'Женский', notes: 'Личи, бергамот, персик, пион, флердоранж и прозрачный мускус', prices: {10: 35, 30: 80, 50: 120} },
+  { code: 'PL-07', match: '97%', fac: 'Givaudan (Швейцария)', name: 'По мотивам Gucci Flora Gardenia', cat: 'female', catLabel: 'Женский', notes: 'Цвет груши, белая гардения, жасмин и нежный тростниковый сахар', prices: {10: 30, 30: 70, 50: 100} },
+  { code: 'PL-08', match: '97%', fac: 'Givaudan (Швейцария)', name: 'По мотивам YSL Libre', cat: 'female', catLabel: 'Женский', notes: 'Французская лаванда, мандарин, цветок апельсина и мадагаскарская ваниль', prices: {10: 30, 30: 70, 50: 100} },
+  { code: 'PL-09', match: '98%', fac: 'Luzi (Швейцария)', name: 'По мотивам MFK Baccarat Rouge 540', cat: 'unisex', catLabel: 'Унисекс', notes: 'Шафран, жасмин, древесный янтарь, серая амбра и еловая смола', prices: {10: 35, 30: 85, 50: 125} }
+];
+
+let selectedVols = {};
+products.forEach(p => selectedVols[p.code] = 10);
+let cart = [];
+
+function puffBottle(el) {
+  haptic('light');
+  el.classList.remove('puff');
+  void el.offsetWidth;
+  el.classList.add('puff');
+}
+
+function getPuffsLabel(vol) {
+  return vol === 10 ? '~150 распылений' : vol === 30 ? '~420 распылений' : '~700 распылений';
+}
+
+function renderCatalog(filter = 'all') {
+  const grid = document.getElementById('catalogGrid');
+  grid.innerHTML = '';
+  const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+
+  list.forEach((p, idx) => {
+    const vol = selectedVols[p.code];
+    const delay = (idx * 0.22).toFixed(2);
+    const svg = getOriginalBottleSVG(p.code, delay);
+
+    grid.innerHTML += `
+      <div class="product" id="card-${p.code}">
+        <div>
+          <div class="p-top">
+            <span class="p-code">${p.code}</span>
+            <span class="p-match">Схожесть ${p.match}</span>
+          </div>
+          <div class="p-mid">
+            <div class="bottle-wrap" onclick="puffBottle(this)">
+              ${svg}
+              <div class="mini-spray"></div>
+            </div>
+            <div>
+              <div class="p-cat">${p.catLabel}</div>
+              <div class="p-name">${p.name}</div>
+              <div class="p-fac">Сырье: ${p.fac}</div>
+            </div>
+          </div>
+          <div class="p-notes">${p.notes}</div>
+        </div>
+        <div>
+          <div class="vol-selector" id="vols-${p.code}">
+            ${[10, 30, 50].map(v => `
+              <button type="button" class="vol-btn ${vol === v ? 'active' : ''}" data-vol="${v}" onclick="setVol('${p.code}', ${v})">${v} мл</button>
+            `).join('')}
+          </div>
+          <div class="p-bottom">
+            <div class="p-price"><span id="pval-${p.code}">${p.prices[vol]}</span> BYN <span class="p-puffs" id="ppuff-${p.code}">${getPuffsLabel(vol)}</span></div>
+            <button type="button" class="add-btn" id="btn-${p.code}" onclick="addToCart('${p.code}')">В корзину</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function setVol(code, vol) {
+  haptic('light');
+  selectedVols[code] = vol;
+  const p = products.find(x => x.code === code);
+  if (!p) return;
+
+  const volContainer = document.getElementById(`vols-${code}`);
+  if (volContainer) {
+    const btns = volContainer.children;
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', Number(btns[i].dataset.vol) === vol);
+    }
+  }
+
+  const pval = document.getElementById(`pval-${code}`);
+  const ppuff = document.getElementById(`ppuff-${code}`);
+  if (pval) pval.textContent = p.prices[vol];
+  if (ppuff) ppuff.textContent = getPuffsLabel(vol);
+}
+
+function filterCat(cat, btn) {
+  haptic('light');
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalog(cat);
+}
+
+function addToCart(code) {
+  haptic('medium');
+  const p = products.find(x => x.code === code);
+  const vol = selectedVols[code];
+  cart.push({ code: p.code, name: p.name, vol: vol, price: p.prices[vol] });
+  updateCount();
+
+  const btn = document.getElementById(`btn-${code}`);
+  if (btn) {
+    btn.classList.add('added');
+    btn.textContent = 'Добавлено ✓';
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.textContent = 'В корзину';
+    }, 900);
+  }
+}
+
+function updateCount() {
+  document.getElementById('cartCount').textContent = cart.length;
+}
+
+function toggleCart() {
+  haptic('light');
+  const m = document.getElementById('cartModal');
+  m.classList.toggle('open');
+  if (m.classList.contains('open')) renderCart();
+}
+
+function removeCart(idx) {
+  haptic('light');
+  cart.splice(idx, 1);
+  updateCount();
+  renderCart();
+}
+
+function renderCart() {
+  const box = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    box.innerHTML = '<p style="color:#999; padding:10px 0;">Корзина пока пуста.</p>';
+    document.getElementById('bonusInfo').style.display = 'none';
+    document.getElementById('cartTotal').textContent = 'Итого: 0 BYN';
+    return;
+  }
+  box.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <div><b>${item.code}</b> ${item.name} (${item.vol} мл)</div>
+      <div><b>${item.price} BYN</b> <button type="button" class="del-btn" onclick="removeCart(${i})">✕</button></div>
+    </div>
+  `).join('');
+
+  let gifts = 0;
+  cart.forEach(item => {
+    if (item.vol === 10) gifts += 1;
+    if (item.vol === 30) gifts += 2;
+    if (item.vol === 50) gifts += 3;
+  });
+
+  const freeShip = cart.length >= 2;
+  const delType = document.getElementById('custDelivery').value;
+  let shipCost = 0;
+  if (!freeShip && delType === 'evropochta') shipCost = 6.34;
+  if (!freeShip && delType === 'belpochta') shipCost = 5.52;
+
+  const itemsSum = cart.reduce((s, x) => s + x.price, 0);
+  const total = (itemsSum + shipCost).toFixed(2);
+
+  const bonusBox = document.getElementById('bonusInfo');
+  bonusBox.style.display = 'block';
+  bonusBox.innerHTML = `
+    🎁 <b>Ваши подарки:</b> ${gifts} шт. пробников по 1 мл (вложим на выбор)<br>
+    🚚 <b>Доставка:</b> ${freeShip || delType === 'mogilev' ? '<span style="color:#7CFC00">Бесплатно (0 BYN)</span>' : shipCost + ' BYN (добавьте еще 1 флакон для бесплатной доставки)'}
+  `;
+  document.getElementById('cartTotal').textContent = `Итого к оплате: ${total} BYN`;
+}
+
+function sendOrder(e) {
+  e.preventDefault();
+  if (cart.length === 0) return alert('Добавьте хотя бы один аромат в корзину!');
+  haptic('medium');
+
+  let gifts = 0;
+  cart.forEach(item => {
+    if (item.vol === 10) gifts += 1;
+    if (item.vol === 30) gifts += 2;
+    if (item.vol === 50) gifts += 3;
+  });
+
+  const freeShip = cart.length >= 2;
+  const delType = document.getElementById('custDelivery').value;
+  let shipCost = 0;
+  let delLabel = 'Самовывоз / передача в Могилеве (0 BYN)';
+  if (delType === 'evropochta') {
+    shipCost = freeShip ? 0 : 6.34;
+    delLabel = `Европочта (${freeShip ? 'Бесплатно от 2 шт.' : '6,34 BYN'})`;
+  } else if (delType === 'belpochta') {
+    shipCost = freeShip ? 0 : 5.52;
+    delLabel = `Белпочта (${freeShip ? 'Бесплатно от 2 шт.' : '5,52 BYN'})`;
+  }
+
+  const itemsSum = cart.reduce((s, x) => s + x.price, 0);
+  const total = (itemsSum + shipCost).toFixed(2);
+
+  let text = `🖤 НОВЫЙ ЗАКАЗ — PURE LAB\n\n`;
+  text += `Позиции:\n`;
+  cart.forEach((x, i) => {
+    text += `${i + 1}. ${x.code} ${x.name} (${x.vol} мл) — ${x.price} BYN\n`;
+  });
+  text += `\n🎁 Подарки: ${gifts} шт. пробников по 1 мл\n`;
+  text += `🚚 Доставка: ${delLabel}\n`;
+  text += `💰 ИТОГО: ${total} BYN\n\n`;
+  text += `👤 ФИО: ${document.getElementById('custName').value}\n`;
+  text += `📱 Контакт: ${document.getElementById('custPhone').value}\n`;
+  text += `📍 Адрес / отделение: ${document.getElementById('custAddress').value}`;
+
+  const url = `https://t.me{encodeURIComponent(text)}`;
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+  else window.open(url, '_blank');
+}
+
+renderCatalog();
+</script>
+</body>
+</html>
