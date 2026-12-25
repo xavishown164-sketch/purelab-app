@@ -106,7 +106,7 @@
   .p-notes { font-size: 13px; color: var(--muted); margin-bottom: 16px; min-height: 38px; }
 
   .vol-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 16px; }
-  .vol-btn { background: #121212; border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; text-align: center; transition: all 0.2s; }
+  .vol-btn { background: #121212; border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; text-align: center; transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
   .vol-btn.active { border-color: var(--light); background: rgba(247,246,242,0.14); color: #fff; font-weight: 600; }
 
   .p-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
@@ -269,7 +269,6 @@ function haptic(style = 'light') {
   if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style);
 }
 
-// Автозаполнение ФИО и @username из профиля Telegram
 if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
   const u = tg.initDataUnsafe.user;
   const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ');
@@ -280,7 +279,7 @@ if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
 function getOriginalBottleSVG(code, delay) {
   const st = `style="animation-delay:${delay}s"`;
   switch (code) {
-    case 'PL-01': // D&G The One
+    case 'PL-01':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <rect x="19" y="4" width="22" height="16" rx="1.5" fill="#2A211B" stroke="#8C6D46" stroke-width="0.9"/>
         <rect x="25" y="20" width="10" height="4" fill="#D4AF37"/>
@@ -289,7 +288,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="56" text-anchor="middle" fill="#F3D08A" font-size="4.2">D&amp;G</text>
         <defs><linearGradient id="g01" x1="11" y1="24" x2="49" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#D97724"/><stop offset="0.55" stop-color="#9A4411"/><stop offset="1" stop-color="#4A1D05"/></linearGradient></defs>
       </svg>`;
-    case 'PL-02': // Creed Aventus
+    case 'PL-02':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <path d="M23 5H37L39 16H21L23 5Z" fill="#1C1C1E" stroke="#888" stroke-width="0.8"/>
         <rect x="25" y="16" width="10" height="5" fill="#C7C7CC"/>
@@ -299,7 +298,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="55" text-anchor="middle" fill="#18181B" font-size="5" font-family="serif" font-weight="bold">CREED</text>
         <text x="30" y="61.5" text-anchor="middle" fill="#3F3F46" font-size="4.2">AVENTUS</text>
       </svg>`;
-    case 'PL-03': // Dior Sauvage
+    case 'PL-03':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <rect x="21" y="5" width="18" height="17" rx="2" fill="#18181B" stroke="#52525B" stroke-width="0.8"/>
         <line x1="21" y1="10" x2="39" y2="10" stroke="#3F3F46" stroke-width="0.7"/>
@@ -309,7 +308,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="55" text-anchor="middle" fill="#93C5FD" font-size="4.2">DIOR</text>
         <defs><linearGradient id="g03" x1="30" y1="22" x2="30" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#090D16"/><stop offset="0.55" stop-color="#1E3A8A"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.8"/></linearGradient></defs>
       </svg>`;
-    case 'PL-04': // Nasomatto Black Afgano
+    case 'PL-04':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <rect x="13" y="4" width="34" height="34" rx="2" fill="url(#g04)" stroke="#6B4F3B" stroke-width="0.9"/>
         <line x1="20" y1="4" x2="20" y2="38" stroke="#1F1610" stroke-opacity="0.5" stroke-width="1"/>
@@ -320,7 +319,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="61" text-anchor="middle" fill="#1C1917" font-size="4.5" font-weight="bold">AFGANO</text>
         <defs><linearGradient id="g04" x1="13" y1="4" x2="47" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#4A3525"/><stop offset="0.5" stop-color="#2E2016"/><stop offset="1" stop-color="#1C120C"/></linearGradient></defs>
       </svg>`;
-    case 'PL-05': // Bvlgari Tygar
+    case 'PL-05':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <polygon points="21,6 39,6 42,19 18,19" fill="#D97706" stroke="#FDE68A" stroke-width="0.8"/>
         <rect x="22" y="19" width="16" height="4" fill="#B45309"/>
@@ -329,7 +328,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="51.5" text-anchor="middle" fill="#FEF3C7" font-size="5" font-family="serif" font-weight="bold">TYGAR</text>
         <defs><linearGradient id="g05" x1="12" y1="23" x2="48" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#78350F"/><stop offset="0.5" stop-color="#D97706"/><stop offset="1" stop-color="#451A03"/></linearGradient></defs>
       </svg>`;
-    case 'PL-06': // Ex Nihilo Fleur Narcotique
+    case 'PL-06':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <rect x="21" y="5" width="18" height="16" rx="1" fill="#D4AF37" stroke="#FEF08A" stroke-width="0.7"/>
         <rect x="24" y="21" width="12" height="4" fill="#18181B"/>
@@ -339,7 +338,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="53" text-anchor="middle" fill="#18181B" font-size="4">NARCOTIQUE</text>
         <text x="30" y="62" text-anchor="middle" fill="#9A3412" font-size="3.6">EX NIHILO</text>
       </svg>`;
-    case 'PL-07': // Gucci Flora Gardenia
+    case 'PL-07':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <rect x="22" y="5" width="16" height="16" rx="1.5" fill="#EAB308" stroke="#FEF08A" stroke-width="0.7"/>
         <rect x="25" y="21" width="10" height="4" fill="#CA8A04"/>
@@ -348,14 +347,14 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="48" text-anchor="middle" fill="#831843" font-size="5" font-family="serif" font-weight="bold">FLORA</text>
         <text x="30" y="55" text-anchor="middle" fill="#9D174D" font-size="3.8">GUCCI</text>
       </svg>`;
-    case 'PL-08': // YSL Libre
+    case 'PL-08':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <path d="M21 5L39 9V20H21V5Z" fill="#09090B" stroke="#52525B" stroke-width="0.8"/>
         <rect x="23" y="20" width="14" height="5" fill="#EAB308"/>
         <rect x="14" y="25" width="32" height="53" rx="2.5" fill="rgba(253,230,138,0.45)" stroke="#FDE047" stroke-width="0.9"/>
         <path d="M14 42H46M22 33L30 48L38 33M30 48V64" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`;
-    case 'PL-09': // MFK Baccarat Rouge 540
+    case 'PL-09':
       return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
         <rect x="21" y="5" width="18" height="16" rx="1.5" fill="#D4AF37" stroke="#FEF08A" stroke-width="0.8"/>
         <rect x="24" y="21" width="12" height="4" fill="#CA8A04"/>
@@ -393,6 +392,10 @@ function puffBottle(el) {
   el.classList.add('puff');
 }
 
+function getPuffsLabel(vol) {
+  return vol === 10 ? '~150 распылений' : vol === 30 ? '~420 распылений' : '~700 распылений';
+}
+
 function renderCatalog(filter = 'all') {
   const grid = document.getElementById('catalogGrid');
   grid.innerHTML = '';
@@ -400,12 +403,11 @@ function renderCatalog(filter = 'all') {
 
   list.forEach((p, idx) => {
     const vol = selectedVols[p.code];
-    const puffs = vol === 10 ? '~150 распылений' : vol === 30 ? '~420 распылений' : '~700 распылений';
     const delay = (idx * 0.22).toFixed(2);
     const svg = getOriginalBottleSVG(p.code, delay);
 
     grid.innerHTML += `
-      <div class="product">
+      <div class="product" id="card-${p.code}">
         <div>
           <div class="p-top">
             <span class="p-code">${p.code}</span>
@@ -425,13 +427,13 @@ function renderCatalog(filter = 'all') {
           <div class="p-notes">${p.notes}</div>
         </div>
         <div>
-          <div class="vol-selector">
+          <div class="vol-selector" id="vols-${p.code}">
             ${[10, 30, 50].map(v => `
-              <button class="vol-btn ${vol === v ? 'active' : ''}" onclick="setVol('${p.code}', ${v})">${v} мл</button>
+              <button class="vol-btn ${vol === v ? 'active' : ''}" data-vol="${v}" onclick="setVol('${p.code}', ${v})">${v} мл</button>
             `).join('')}
           </div>
           <div class="p-bottom">
-            <div class="p-price">${p.prices[vol]} BYN <span class="p-puffs">${puffs}</span></div>
+            <div class="p-price" id="price-${p.code}">${p.prices[vol]} BYN <span class="p-puffs">${getPuffsLabel(vol)}</span></div>
             <button class="add-btn" id="btn-${p.code}" onclick="addToCart('${p.code}')">В корзину</button>
           </div>
         </div>
@@ -440,12 +442,24 @@ function renderCatalog(filter = 'all') {
   });
 }
 
+// Точечное обновление объема без перерисовки всего каталога (без мигания)
 function setVol(code, vol) {
   haptic('light');
   selectedVols[code] = vol;
-  const activeBtn = document.querySelector('.filter-btn.active');
-  const filter = activeBtn.innerText.includes('Жен') ? 'female' : activeBtn.innerText.includes('Муж') ? 'male' : activeBtn.innerText.includes('Уни') ? 'unisex' : 'all';
-  renderCatalog(filter);
+  const p = products.find(x => x.code === code);
+  if (!p) return;
+
+  const volContainer = document.getElementById(`vols-${code}`);
+  if (volContainer) {
+    volContainer.querySelectorAll('.vol-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.vol) === vol);
+    });
+  }
+
+  const priceEl = document.getElementById(`price-${code}`);
+  if (priceEl) {
+    priceEl.innerHTML = `${p.prices[vol]} BYN <span class="p-puffs">${getPuffsLabel(vol)}</span>`;
+  }
 }
 
 function filterCat(cat, btn) {
