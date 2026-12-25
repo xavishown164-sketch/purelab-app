@@ -15,17 +15,16 @@
     --accent: #D4AF37;
     --border: rgba(255,255,255,0.1);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+  html, body { background-color: #111111; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.5; overflow-x: hidden; }
 
-  /* Анимации */
   @keyframes floatBottle {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
     50% { transform: translateY(-6px) rotate(2deg); }
   }
   @keyframes floatMiniBottle {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-4px) rotate(1.5deg); }
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
   }
   @keyframes sprayMist {
     0%, 15% { opacity: 0; transform: translate(0, 0) scale(0.3); }
@@ -36,59 +35,49 @@
     0%, 100% { opacity: 0.25; transform: scale(1); }
     50% { opacity: 0.5; transform: scale(1.1); }
   }
-  @keyframes cardAppear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   @keyframes puffMini {
     0% { opacity: 0.95; transform: scale(0.2) translate(-4px, 4px); }
     100% { opacity: 0; transform: scale(1.8) translate(10px, -10px); }
   }
 
-  /* Шапка */
-  header { position: sticky; top: 0; z-index: 100; background: rgba(17,17,17,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+  header { position: sticky; top: 0; z-index: 100; background: rgba(17,17,17,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 20px; }
   .nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-title { font-weight: 700; font-size: 18px; letter-spacing: 3px; color: #fff; }
   .brand-sub { font-size: 9px; letter-spacing: 2px; color: var(--muted); }
-  .cart-btn { background: var(--light); color: #111; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: transform 0.2s; }
+  .cart-btn { background: var(--light); color: #111; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
   .cart-btn:active { transform: scale(0.95); }
   .cart-count { background: #111; color: #fff; padding: 2px 7px; border-radius: 12px; font-size: 12px; }
 
-  /* Первый экран */
   .hero { position: relative; max-width: 1100px; margin: 0 auto; padding: 45px 20px 30px; text-align: center; }
   .hero-glow { position: absolute; top: 20px; left: 50%; margin-left: -150px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(212,175,55,0.28) 0%, transparent 70%); border-radius: 50%; pointer-events: none; animation: glowPulse 5s ease-in-out infinite; }
   .badge { position: relative; display: inline-block; border: 1px solid rgba(212,175,55,0.4); background: rgba(212,175,55,0.08); padding: 6px 14px; border-radius: 20px; font-size: 12px; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 16px; text-transform: uppercase; }
   .hero h1 { position: relative; font-size: clamp(26px, 5vw, 44px); font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; color: #fff; }
   .hero p { position: relative; max-width: 660px; margin: 0 auto 24px; color: #BDBDBD; font-size: 15.5px; }
 
-  /* Анимированный спрей в шапке */
   .hero-atomizer { position: relative; width: 220px; height: 130px; margin: 0 auto 26px; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; cursor: pointer; }
   .hero-bottle { animation: floatBottle 3s ease-in-out infinite; }
   .hero-mist { position: absolute; top: 32px; left: 52%; width: 60px; height: 40px; background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(212,175,55,0.2) 60%, transparent 100%); border-radius: 50%; filter: blur(4px); pointer-events: none; animation: sprayMist 3s ease-out infinite; }
 
   .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 960px; margin: 0 auto; text-align: left; }
-  .feat-box { background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 12px; transition: border-color 0.3s, transform 0.3s; }
-  .feat-box:hover { border-color: rgba(212,175,55,0.45); transform: translateY(-3px); }
+  .feat-box { background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 12px; }
   .feat-box h3 { font-size: 14px; color: #fff; margin-bottom: 6px; }
   .feat-box p { font-size: 13px; color: var(--muted); margin: 0; }
 
-  /* Блок акций */
   .promo-banner { max-width: 1100px; margin: 18px auto 30px; padding: 0 20px; }
   .promo-inner { background: linear-gradient(135deg, #222 0%, #161616 100%); border: 1px solid rgba(212,175,55,0.35); border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
   .promo-list { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
   .promo-item span { color: var(--accent); font-weight: 700; }
 
-  /* Каталог */
   .catalog-sec { max-width: 1100px; margin: 0 auto; padding: 15px 20px 60px; }
   .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 24px; }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-  .filter-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+  .filter-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; user-select: none; }
   .filter-btn.active { background: var(--light); color: #111; font-weight: 600; border-color: var(--light); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
-  .product { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; animation: cardAppear 0.4s ease-out; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
-  .product:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.45); box-shadow: 0 12px 26px rgba(0,0,0,0.5); }
+  .product { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transform: translateZ(0); }
+  .product:hover .b-svg { animation: floatMiniBottle 2.5s ease-in-out infinite; }
 
   .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .p-code { font-weight: 700; font-size: 13px; letter-spacing: 1px; color: var(--accent); }
@@ -96,7 +85,7 @@
 
   .p-mid { display: flex; gap: 14px; align-items: center; background: #131313; padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.04); }
   .bottle-wrap { position: relative; width: 52px; height: 74px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .b-svg { width: 48px; height: 70px; animation: floatMiniBottle 3.2s ease-in-out infinite; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.65)); }
+  .b-svg { width: 48px; height: 70px; }
   .mini-spray { position: absolute; top: 8px; right: -4px; width: 24px; height: 24px; background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(212,175,55,0.25) 60%, transparent 100%); border-radius: 50%; opacity: 0; pointer-events: none; }
   .bottle-wrap.puff .mini-spray { animation: puffMini 0.55s ease-out forwards; }
 
@@ -106,17 +95,15 @@
   .p-notes { font-size: 13px; color: var(--muted); margin-bottom: 16px; min-height: 38px; }
 
   .vol-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 16px; }
-  .vol-btn { background: #121212; border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; text-align: center; transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
-  .vol-btn.active { border-color: var(--light); background: rgba(247,246,242,0.14); color: #fff; font-weight: 600; }
+  .vol-btn { background: #121212; border: 1px solid var(--border); color: var(--text); padding: 8px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; text-align: center; user-select: none; }
+  .vol-btn.active { border-color: var(--light); background: #2D2C2A; color: #fff; font-weight: 600; }
 
   .p-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
-  .p-price { font-size: 20px; font-weight: 700; color: #fff; }
+  .p-price { font-size: 20px; font-weight: 700; color: #fff; min-width: 115px; font-variant-numeric: tabular-nums; }
   .p-puffs { font-size: 11px; color: var(--muted); display: block; font-weight: 400; }
-  .add-btn { background: var(--light); color: #111; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: transform 0.15s, background 0.2s; }
-  .add-btn:active { transform: scale(0.95); }
+  .add-btn { background: var(--light); color: #111; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; user-select: none; }
   .add-btn.added { background: #90EE90; color: #111; }
 
-  /* Модальное окно корзины */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 200; justify-content: center; align-items: center; padding: 16px; }
   .modal.open { display: flex; }
   .modal-box { background: #181818; border: 1px solid var(--border); width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 24px; }
@@ -151,7 +138,7 @@
         <div class="brand-sub">SWITZERLAND • FRANCE</div>
       </div>
     </div>
-    <button class="cart-btn" onclick="toggleCart()">
+    <button type="button" class="cart-btn" onclick="toggleCart()">
       Корзина <span class="cart-count" id="cartCount">0</span>
     </button>
   </div>
@@ -163,7 +150,7 @@
   <h1>Концентрированная парфюмерия на европейском сырье</h1>
   <p>Оригинальные парфюмерные композиции от ведущих домов Швейцарии и Франции (<i>Givaudan, Luzi, Argeville</i>) в металлических спрей-атомайзерах. Стойкость до 12+ часов без жирных пятен на одежде.</p>
 
-  <div class="hero-atomizer" onclick="haptic('medium')">
+  <div class="hero-atomizer">
     <div class="hero-mist"></div>
     <svg class="hero-bottle" width="46" height="96" viewBox="0 0 70 160">
       <rect x="23" y="8" width="24" height="28" rx="3" fill="#2A2A2D" stroke="#D4AF37" stroke-width="1.5"/>
@@ -206,10 +193,10 @@
   <div class="sec-head">
     <h2 style="color:#fff;">Каталог ароматов</h2>
     <div class="filters">
-      <button class="filter-btn active" onclick="filterCat('all', this)">Все (9)</button>
-      <button class="filter-btn" onclick="filterCat('female', this)">Женские</button>
-      <button class="filter-btn" onclick="filterCat('male', this)">Мужские</button>
-      <button class="filter-btn" onclick="filterCat('unisex', this)">Унисекс</button>
+      <div class="filter-btn active" onclick="filterCat('all', this)">Все (9)</div>
+      <div class="filter-btn" onclick="filterCat('female', this)">Женские</div>
+      <div class="filter-btn" onclick="filterCat('male', this)">Мужские</div>
+      <div class="filter-btn" onclick="filterCat('unisex', this)">Унисекс</div>
     </div>
   </div>
   <div class="grid" id="catalogGrid"></div>
@@ -224,7 +211,7 @@
   <div class="modal-box">
     <div class="modal-head">
       <h3 style="color:#fff;">Ваш заказ</h3>
-      <button class="close-btn" onclick="toggleCart()">&times;</button>
+      <button type="button" class="close-btn" onclick="toggleCart()">&times;</button>
     </div>
     <div id="cartItems"></div>
     <div class="bonus-box" id="bonusInfo"></div>
@@ -265,10 +252,6 @@ if (tg) {
   if (tg.setBackgroundColor) tg.setBackgroundColor('#111111');
 }
 
-function haptic(style = 'light') {
-  if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style);
-}
-
 if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
   const u = tg.initDataUnsafe.user;
   const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ');
@@ -276,11 +259,10 @@ if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
   if (u.username) document.getElementById('custPhone').value = '@' + u.username;
 }
 
-function getOriginalBottleSVG(code, delay) {
-  const st = `style="animation-delay:${delay}s"`;
+function getOriginalBottleSVG(code) {
   switch (code) {
     case 'PL-01':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <rect x="19" y="4" width="22" height="16" rx="1.5" fill="#2A211B" stroke="#8C6D46" stroke-width="0.9"/>
         <rect x="25" y="20" width="10" height="4" fill="#D4AF37"/>
         <rect x="11" y="24" width="38" height="54" rx="3" fill="url(#g01)" stroke="#E6B86A" stroke-width="1"/>
@@ -289,7 +271,7 @@ function getOriginalBottleSVG(code, delay) {
         <defs><linearGradient id="g01" x1="11" y1="24" x2="49" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#D97724"/><stop offset="0.55" stop-color="#9A4411"/><stop offset="1" stop-color="#4A1D05"/></linearGradient></defs>
       </svg>`;
     case 'PL-02':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <path d="M23 5H37L39 16H21L23 5Z" fill="#1C1C1E" stroke="#888" stroke-width="0.8"/>
         <rect x="25" y="16" width="10" height="5" fill="#C7C7CC"/>
         <path d="M13 24C13 21 17 21 30 21C43 21 47 21 47 24V74C47 76.5 45 78 42 78H18C15 78 13 76.5 13 74V24Z" fill="rgba(228,228,231,0.35)" stroke="#A1A1AA" stroke-width="0.9"/>
@@ -299,7 +281,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="61.5" text-anchor="middle" fill="#3F3F46" font-size="4.2">AVENTUS</text>
       </svg>`;
     case 'PL-03':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <rect x="21" y="5" width="18" height="17" rx="2" fill="#18181B" stroke="#52525B" stroke-width="0.8"/>
         <line x1="21" y1="10" x2="39" y2="10" stroke="#3F3F46" stroke-width="0.7"/>
         <line x1="21" y1="15" x2="39" y2="15" stroke="#3F3F46" stroke-width="0.7"/>
@@ -309,7 +291,7 @@ function getOriginalBottleSVG(code, delay) {
         <defs><linearGradient id="g03" x1="30" y1="22" x2="30" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#090D16"/><stop offset="0.55" stop-color="#1E3A8A"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.8"/></linearGradient></defs>
       </svg>`;
     case 'PL-04':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <rect x="13" y="4" width="34" height="34" rx="2" fill="url(#g04)" stroke="#6B4F3B" stroke-width="0.9"/>
         <line x1="20" y1="4" x2="20" y2="38" stroke="#1F1610" stroke-opacity="0.5" stroke-width="1"/>
         <line x1="38" y1="4" x2="38" y2="38" stroke="#1F1610" stroke-opacity="0.5" stroke-width="1"/>
@@ -320,7 +302,7 @@ function getOriginalBottleSVG(code, delay) {
         <defs><linearGradient id="g04" x1="13" y1="4" x2="47" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#4A3525"/><stop offset="0.5" stop-color="#2E2016"/><stop offset="1" stop-color="#1C120C"/></linearGradient></defs>
       </svg>`;
     case 'PL-05':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <polygon points="21,6 39,6 42,19 18,19" fill="#D97706" stroke="#FDE68A" stroke-width="0.8"/>
         <rect x="22" y="19" width="16" height="4" fill="#B45309"/>
         <polygon points="16,23 44,23 48,32 48,70 43,78 17,78 12,70 12,32" fill="url(#g05)" stroke="#F59E0B" stroke-width="0.9"/>
@@ -329,7 +311,7 @@ function getOriginalBottleSVG(code, delay) {
         <defs><linearGradient id="g05" x1="12" y1="23" x2="48" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#78350F"/><stop offset="0.5" stop-color="#D97706"/><stop offset="1" stop-color="#451A03"/></linearGradient></defs>
       </svg>`;
     case 'PL-06':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <rect x="21" y="5" width="18" height="16" rx="1" fill="#D4AF37" stroke="#FEF08A" stroke-width="0.7"/>
         <rect x="24" y="21" width="12" height="4" fill="#18181B"/>
         <rect x="13" y="25" width="34" height="53" rx="2" fill="rgba(255,237,213,0.22)" stroke="#FDBA74" stroke-width="0.9"/>
@@ -339,7 +321,7 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="62" text-anchor="middle" fill="#9A3412" font-size="3.6">EX NIHILO</text>
       </svg>`;
     case 'PL-07':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <rect x="22" y="5" width="16" height="16" rx="1.5" fill="#EAB308" stroke="#FEF08A" stroke-width="0.7"/>
         <rect x="25" y="21" width="10" height="4" fill="#CA8A04"/>
         <rect x="14" y="25" width="32" height="53" rx="3" fill="#F9A8D4" stroke="#FBCFE8" stroke-width="1"/>
@@ -348,14 +330,14 @@ function getOriginalBottleSVG(code, delay) {
         <text x="30" y="55" text-anchor="middle" fill="#9D174D" font-size="3.8">GUCCI</text>
       </svg>`;
     case 'PL-08':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <path d="M21 5L39 9V20H21V5Z" fill="#09090B" stroke="#52525B" stroke-width="0.8"/>
         <rect x="23" y="20" width="14" height="5" fill="#EAB308"/>
         <rect x="14" y="25" width="32" height="53" rx="2.5" fill="rgba(253,230,138,0.45)" stroke="#FDE047" stroke-width="0.9"/>
         <path d="M14 42H46M22 33L30 48L38 33M30 48V64" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`;
     case 'PL-09':
-      return `<svg class="b-svg" ${st} viewBox="0 0 60 84" fill="none">
+      return `<svg class="b-svg" viewBox="0 0 60 84" fill="none">
         <rect x="21" y="5" width="18" height="16" rx="1.5" fill="#D4AF37" stroke="#FEF08A" stroke-width="0.8"/>
         <rect x="24" y="21" width="12" height="4" fill="#CA8A04"/>
         <rect x="12" y="25" width="36" height="53" rx="3" fill="rgba(255,255,255,0.16)" stroke="#F7F6F2" stroke-opacity="0.55" stroke-width="1"/>
@@ -386,7 +368,6 @@ products.forEach(p => selectedVols[p.code] = 10);
 let cart = [];
 
 function puffBottle(el) {
-  haptic('light');
   el.classList.remove('puff');
   void el.offsetWidth;
   el.classList.add('puff');
@@ -401,10 +382,9 @@ function renderCatalog(filter = 'all') {
   grid.innerHTML = '';
   const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
 
-  list.forEach((p, idx) => {
+  list.forEach(p => {
     const vol = selectedVols[p.code];
-    const delay = (idx * 0.22).toFixed(2);
-    const svg = getOriginalBottleSVG(p.code, delay);
+    const svg = getOriginalBottleSVG(p.code);
 
     grid.innerHTML += `
       <div class="product" id="card-${p.code}">
@@ -414,7 +394,7 @@ function renderCatalog(filter = 'all') {
             <span class="p-match">Схожесть ${p.match}</span>
           </div>
           <div class="p-mid">
-            <div class="bottle-wrap" onclick="puffBottle(this)" title="Нажмите для распыления">
+            <div class="bottle-wrap" onclick="puffBottle(this)">
               ${svg}
               <div class="mini-spray"></div>
             </div>
@@ -429,12 +409,12 @@ function renderCatalog(filter = 'all') {
         <div>
           <div class="vol-selector" id="vols-${p.code}">
             ${[10, 30, 50].map(v => `
-              <button class="vol-btn ${vol === v ? 'active' : ''}" data-vol="${v}" onclick="setVol('${p.code}', ${v})">${v} мл</button>
+              <div class="vol-btn ${vol === v ? 'active' : ''}" data-vol="${v}" onclick="setVol('${p.code}', ${v})">${v} мл</div>
             `).join('')}
           </div>
           <div class="p-bottom">
-            <div class="p-price" id="price-${p.code}">${p.prices[vol]} BYN <span class="p-puffs">${getPuffsLabel(vol)}</span></div>
-            <button class="add-btn" id="btn-${p.code}" onclick="addToCart('${p.code}')">В корзину</button>
+            <div class="p-price"><span id="pval-${p.code}">${p.prices[vol]}</span> BYN <span class="p-puffs" id="ppuff-${p.code}">${getPuffsLabel(vol)}</span></div>
+            <div class="add-btn" id="btn-${p.code}" onclick="addToCart('${p.code}')">В корзину</div>
           </div>
         </div>
       </div>
@@ -442,35 +422,32 @@ function renderCatalog(filter = 'all') {
   });
 }
 
-// Точечное обновление объема без перерисовки всего каталога (без мигания)
 function setVol(code, vol) {
-  haptic('light');
   selectedVols[code] = vol;
   const p = products.find(x => x.code === code);
   if (!p) return;
 
   const volContainer = document.getElementById(`vols-${code}`);
   if (volContainer) {
-    volContainer.querySelectorAll('.vol-btn').forEach(btn => {
-      btn.classList.toggle('active', Number(btn.dataset.vol) === vol);
-    });
+    const btns = volContainer.children;
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', Number(btns[i].dataset.vol) === vol);
+    }
   }
 
-  const priceEl = document.getElementById(`price-${code}`);
-  if (priceEl) {
-    priceEl.innerHTML = `${p.prices[vol]} BYN <span class="p-puffs">${getPuffsLabel(vol)}</span>`;
-  }
+  const pval = document.getElementById(`pval-${code}`);
+  const ppuff = document.getElementById(`ppuff-${code}`);
+  if (pval) pval.textContent = p.prices[vol];
+  if (ppuff) ppuff.textContent = getPuffsLabel(vol);
 }
 
 function filterCat(cat, btn) {
-  haptic('light');
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderCatalog(cat);
 }
 
 function addToCart(code) {
-  haptic('medium');
   const p = products.find(x => x.code === code);
   const vol = selectedVols[code];
   cart.push({ code: p.code, name: p.name, vol: vol, price: p.prices[vol] });
@@ -479,27 +456,25 @@ function addToCart(code) {
   const btn = document.getElementById(`btn-${code}`);
   if (btn) {
     btn.classList.add('added');
-    btn.innerText = 'Добавлено ✓';
+    btn.textContent = 'Добавлено ✓';
     setTimeout(() => {
       btn.classList.remove('added');
-      btn.innerText = 'В корзину';
+      btn.textContent = 'В корзину';
     }, 900);
   }
 }
 
 function updateCount() {
-  document.getElementById('cartCount').innerText = cart.length;
+  document.getElementById('cartCount').textContent = cart.length;
 }
 
 function toggleCart() {
-  haptic('light');
   const m = document.getElementById('cartModal');
   m.classList.toggle('open');
   if (m.classList.contains('open')) renderCart();
 }
 
 function removeCart(idx) {
-  haptic('light');
   cart.splice(idx, 1);
   updateCount();
   renderCart();
@@ -510,13 +485,13 @@ function renderCart() {
   if (cart.length === 0) {
     box.innerHTML = '<p style="color:#999; padding:10px 0;">Корзина пока пуста.</p>';
     document.getElementById('bonusInfo').style.display = 'none';
-    document.getElementById('cartTotal').innerText = 'Итого: 0 BYN';
+    document.getElementById('cartTotal').textContent = 'Итого: 0 BYN';
     return;
   }
   box.innerHTML = cart.map((item, i) => `
     <div class="cart-item">
       <div><b>${item.code}</b> ${item.name} (${item.vol} мл)</div>
-      <div><b>${item.price} BYN</b> <button class="del-btn" onclick="removeCart(${i})">✕</button></div>
+      <div><b>${item.price} BYN</b> <button type="button" class="del-btn" onclick="removeCart(${i})">✕</button></div>
     </div>
   `).join('');
 
@@ -542,13 +517,12 @@ function renderCart() {
     🎁 <b>Ваши подарки:</b> ${gifts} шт. пробников по 1 мл (вложим на выбор)<br>
     🚚 <b>Доставка:</b> ${freeShip || delType === 'mogilev' ? '<span style="color:#7CFC00">Бесплатно (0 BYN)</span>' : shipCost + ' BYN (добавьте еще 1 флакон для бесплатной доставки)'}
   `;
-  document.getElementById('cartTotal').innerText = `Итого к оплате: ${total} BYN`;
+  document.getElementById('cartTotal').textContent = `Итого к оплате: ${total} BYN`;
 }
 
 function sendOrder(e) {
   e.preventDefault();
   if (cart.length === 0) return alert('Добавьте хотя бы один аромат в корзину!');
-  haptic('medium');
 
   let gifts = 0;
   cart.forEach(item => {
