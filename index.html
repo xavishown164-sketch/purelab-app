@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PURE LAB — Концентрированная парфюмерия (Беларусь)</title>
+  <script src="https://telegram.org"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141414;
+      --surface: #1C1C1E;
+      --surface-2: #242427;
+      --cream: #F7F6F2;
+      --muted: #9B9994;
+      --border: rgba(247, 246, 242, 0.12);
+      --border-strong: rgba(247, 246, 242, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 36px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(20, 20, 20, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .cart-pill {
+      background: var(--cream);
+      color: var(--bg);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cart-pill span {
+      background: var(--bg);
+      color: var(--cream);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Hero Section with Animated Bottle */
+    .hero {
+      padding: 24px 16px 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--cream);
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-desc em {
+      color: var(--cream);
+      font-style: italic;
+    }
+
+    /* Animated Atomizer Stage */
+    .atomizer-stage {
+      position: relative;
+      width: 190px;
+      height: 210px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .bottle-float {
+      position: relative;
+      width: 68px;
+      height: 156px;
+      animation: floatBottle 4s ease-in-out infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes floatBottle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Silver Flask Cap & Nozzle */
+    .flask-cap {
+      width: 30px;
+      height: 24px;
+      background: linear-gradient(90deg, #6E6E73, #B8B8BE, #5A5A5E);
+      border-radius: 4px 4px 1px 1px;
+      border: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+    }
+
+    .flask-nozzle {
+      position: absolute;
+      right: -3px;
+      top: 8px;
+      width: 4px;
+      height: 6px;
+      background: #141414;
+      border-radius: 1px;
+    }
+
+    .flask-collar {
+      width: 34px;
+      height: 8px;
+      background: linear-gradient(90deg, #525256, #9E9EA4, #48484C);
+      border-radius: 1px;
+    }
+
+    /* Glass Body */
+    .flask-body {
+      width: 64px;
+      height: 118px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.1) 100%);
+      border: 1px solid rgba(247, 246, 242, 0.28);
+      border-radius: 8px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Minimalist Label on Bottle */
+    .flask-label {
+      width: 52px;
+      height: 74px;
+      background: var(--cream);
+      color: var(--bg);
+      border-radius: 2px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .flask-label-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      border-bottom: 0.5px solid rgba(20,20,20,0.25);
+      padding-bottom: 3px;
+      width: 100%;
+    }
+
+    .flask-label-mid {
+      font-size: 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .flask-label-vol {
+      font-size: 6.5px;
+      font-weight: 600;
+    }
+
+    /* Mist Spray Cloud */
+    .mist-cloud {
+      position: absolute;
+      top: 16px;
+      left: 118px;
+      width: 85px;
+      height: 60px;
+      pointer-events: none;
+    }
+
+    .mist-particle {
+      position: absolute;
+      background: radial-gradient(circle, rgba(247,246,242,0.75) 0%, rgba(247,246,242,0) 70%);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .atomizer-stage.spraying .mist-particle {
+      animation: sprayAnim 0.85s ease-out forwards;
+    }
+
+    @keyframes sprayAnim {
+      0% { transform: translate(0, 0) scale(0.3); opacity: 0.9; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.8); opacity: 0; }
+    }
+
+    .tap-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Features Grid */
+    .features {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .feat-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--cream);
+    }
+
+    .feat-card p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Promo Rules Card */
+    .promo-box {
+      margin: 0 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .promo-box-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--cream);
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .promo-grid div strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* Catalog Section */
+    .catalog-head {
+      padding: 0 16px 12px;
+    }
+
+    .catalog-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--cream);
+      color: var(--bg);
+      border-color: var(--cream);
+      font-weight: 600;
+    }
+
+    .catalog-list {
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prod-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Mini Bottle Icon on Card */
+    .mini-flask {
+      width: 36px;
+      height: 68px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mini-cap {
+      width: 14px;
+      height: 12px;
+      background: linear-gradient(90deg, #6E6E73, #B8B8BE, #5A5A5E);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .mini-glass {
+      width: 32px;
+      height: 54px;
+      border: 1px solid rgba(247, 246, 242, 0.25);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-tag {
+      width: 24px;
+      height: 34px;
+      background: var(--cream);
+      color: var(--bg);
+      font-size: 6px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1px;
+    }
+
+    .prod-info {
+      flex: 1;
+    }
+
+    .prod-code {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .prod-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cream);
+      margin: 1px 0 3px;
+    }
+
+    .prod-notes {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .vol-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .v-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 4px;
+      border-radius: 7px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .v-btn.active {
+      background: var(--surface-2);
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .prod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prod-price {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .prod-gift {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn-add {
+      background: var(--cream);
+      color: var(--bg);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add:active {
+      transform: scale(0.97);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      padding: 18px 16px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer strong {
+      color: var(--cream);
+    }
+
+    /* Cart Drawer Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .drawer {
+      background: var(--surface);
+      width: 100%;
+      max-height: 92vh;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      border-top: 1px solid var(--border-strong);
+      padding: 18px 16px 26px;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .drawer-head h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .close-x {
+      background: var(--surface-2);
+      border: none;
+      color: var(--cream);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .qty-box button {
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+
+    .input-box, .select-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .deliv-radio {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .deliv-radio.selected {
+      border-color: var(--cream);
+      background: rgba(247, 246, 242, 0.06);
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .order-submit {
+      width: 100%;
+      background: var(--cream);
+      color: var(--bg);
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="logo-wrap">
+      <svg width="22" height="30" viewBox="0 0 28 38" fill="none">
+        <rect x="10" y="2" width="8" height="5" rx="1" stroke="#F7F6F2" stroke-width="1.4"/>
+        <path d="M11 7H17V10H11V7Z" stroke="#F7F6F2" stroke-width="1.4"/>
+        <rect x="4" y="10" width="20" height="25" rx="3" stroke="#F7F6F2" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div class="logo-title">PURE LAB</div>
+        <div class="logo-sub">SWITZERLAND • FRANCE</div>
+      </div>
+    </div>
+    <button class="cart-pill" onclick="openCart()">
+      Корзина <span id="topCartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">Extrait de Parfum • Доставка по всей Беларуси</div>
+    <h1>Концентрированная парфюмерия на европейском сырье</h1>
+    <p class="hero-desc">
+      Оригинальные парфюмерные композиции от ведущих домов Швейцарии и Франции (<em>Givaudan, Luzi, Argeville</em>) в металлических спрей-атомайзерах. Стойкость до 12+ часов без жирных пятен на одежде.
+    </p>
+
+    <!-- Animated Bottle -->
+    <div class="atomizer-stage" id="atomizerStage" onclick="triggerSpray()">
+      <div class="bottle-float">
+        <div class="flask-cap"><div class="flask-nozzle"></div></div>
+        <div class="flask-collar"></div>
+        <div class="flask-body">
+          <div class="flask-label">
+            <div class="flask-label-brand">PURE LAB</div>
+            <div class="flask-label-mid">EXTRAIT<br/>DE PARFUM</div>
+            <div class="flask-label-vol">10 ML • 0.34 FL.OZ</div>
+          </div>
+        </div>
+      </div>
+      <div class="mist-cloud" id="mistCloud"></div>
+    </div>
+    <div class="tap-hint" onclick="triggerSpray()">Нажмите на флакон, чтобы протестировать распыление</div>
+  </section>
+
+  <!-- 3 Key Features -->
+  <section class="features">
+    <div class="feat-card">
+      <h3>97–98% совпадение</h3>
+      <p>Точная пирамида раскрытия благодаря оригинальным маслам Givaudan и Luzi.</p>
+    </div>
+    <div class="feat-card">
+      <h3>Классическая парфюмерная вода</h3>
+      <p>Мелкодисперсное распыление облаком — высыхает чисто и не портит светлую одежду.</p>
+    </div>
+    <div class="feat-card">
+      <h3>От 150 распылений в 10 мл</h3>
+      <p>Одного металлического спрея хватает на 1,5–2 месяца ежедневного использования.</p>
+    </div>
+  </section>
+
+  <!-- Gifts & Delivery Banner -->
+  <section class="promo-box">
+    <div class="promo-box-title">Подарки и доставка PURE LAB:</div>
+    <div class="promo-grid">
+      <div><strong>10 мл</strong> → пробник 1 мл в подарок</div>
+      <div><strong>30 мл</strong> → 2 пробника по 1 мл</div>
+      <div><strong>50 мл</strong> → 3 пробника по 1 мл</div>
+      <div><strong>От 2 флаконов</strong> → бесплатная доставка по РБ</div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="catalog-head">
+    <h2>Каталог ароматов</h2>
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" data-cat="all">Все (9)</button>
+      <button class="tab-btn" data-cat="female">Женские</button>
+      <button class="tab-btn" data-cat="male">Мужские</button>
+      <button class="tab-btn" data-cat="unisex">Унисекс</button>
+    </div>
+  </section>
+
+  <main class="catalog-list" id="catalogList"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    PURE LAB • Концентрированная парфюмерия в Беларуси<br/>
+    Отправка Европочтой и Белпочтой в течение 1–3 дней • Связь в Telegram / Instagram: <strong>@purelab.by</strong>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal-bg" id="cartModal" onclick="if(event.target===this) closeCart()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Ваш заказ</h3>
+        <button class="close-x" onclick="closeCart()">×</button>
+      </div>
+
+      <div id="cartContent"></div>
+
+      <div id="giftBlock" style="display:none;">
+        <label class="field-label">Выберите подарочные пробники (1 мл):</label>
+        <div id="giftSelectList"></div>
+      </div>
+
+      <label class="field-label">Ваше ФИО *</label>
+      <input type="text" id="inpFio" class="input-box" placeholder="Иванов Иван Иванович" />
+
+      <label class="field-label">Телефон или ник в Telegram / Instagram *</label>
+      <input type="text" id="inpContact" class="input-box" placeholder="+375 (29) ... или @username" />
+
+      <label class="field-label">Способ доставки *</label>
+      <div class="deliv-radio selected" id="optEuro" onclick="chooseDeliv('euro')">
+        <input type="radio" name="deliv" checked />
+        <span id="lblEuro">Европочта (отделение) — 6,34 BYN (бесплатно от 2 шт.)</span>
+      </div>
+      <div class="deliv-radio" id="optBel" onclick="chooseDeliv('bel')">
+        <input type="radio" name="deliv" />
+        <span id="lblBel">Белпочта — 5,52 BYN (бесплатно от 2 шт.)</span>
+      </div>
+      <div class="deliv-radio" id="optMog" onclick="chooseDeliv('mog')">
+        <input type="radio" name="deliv" />
+        <span>Самовывоз / передача в Могилеве — 0 BYN</span>
+      </div>
+
+      <label class="field-label">Город и точный адрес / номер отделения Европочты *</label>
+      <input type="text" id="inpAddr" class="input-box" placeholder="г. Минск, отделение Европочты №..." />
+
+      <div class="total-bar">
+        <span>Итого:</span>
+        <span id="modalTotalSum">0 BYN</span>
+      </div>
+
+      <button class="order-submit" onclick="sendOrder()">Оформить заказ</button>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#141414');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#141414');
+    }
+
+    function vibro(style = 'light') {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style);
+    }
+
+    // Generate mist particles
+    const mistCloud = document.getElementById('mistCloud');
+    for (let i = 0; i < 16; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'mist-particle';
+      const size = 10 + Math.random() * 18;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.top = (18 + (Math.random() - 0.5) * 14) + 'px';
+      dot.style.left = '0px';
+      dot.style.setProperty('--tx', (35 + Math.random() * 55) + 'px');
+      dot.style.setProperty('--ty', ((Math.random() - 0.5) * 55) + 'px');
+      dot.style.animationDelay = (Math.random() * 0.12) + 's';
+      mistCloud.appendChild(dot);
+    }
+
+    function triggerSpray() {
+      vibro('medium');
+      const stage = document.getElementById('atomizerStage');
+      stage.classList.remove('spraying');
+      void stage.offsetWidth;
+      stage.classList.add('spraying');
+    }
+
+    // Auto-spray once on load
+    setTimeout(triggerSpray, 600);
+
+    const AROMAS = [
+      { id: 'PL-01', name: 'D&G The One', cat: 'male', notes: 'Грейпфрут, кардамон, имбирь, табак, амбра, кедр', prices: { 10: 35, 30: 80, 50: 120 } },
+      { id: 'PL-02', name: 'Creed Aventus', cat: 'male', notes: 'Ананас, бергамот, черная смородина, береза, дубовый мох', prices: { 10: 40, 30: 100, 50: 145 } },
+      { id: 'PL-03', name: 'Christian Dior Sauvage', cat: 'male', notes: 'Калабрийский бергамот, сычуаньский перец, лаванда, амброксан', prices: { 10: 40, 30: 100, 50: 140 } },
+      { id: 'PL-04', name: 'Nasomatto Black Afgano', cat: 'unisex', notes: 'Зеленые ноты, смолы, кофе, табак, уд, ладан', prices: { 10: 45, 30: 115, 50: 160 } },
+      { id: 'PL-05', name: 'Bvlgari Tygar', cat: 'male', notes: 'Искрящийся грейпфрут, имбирь, амброксан, мускус, ветивер', prices: { 10: 50, 30: 120, 50: 175 } },
+      { id: 'PL-06', name: 'Ex Nihilo Fleur Narcotique', cat: 'unisex', notes: 'Личи, бергамот, персик, пион, жасмин, мускус', prices: { 10: 35, 30: 80, 50: 120 } },
+      { id: 'PL-07', name: 'Gucci Flora Gorgeous Gardenia', cat: 'female', notes: 'Цветок груши, красные ягоды, белая гардения, тростниковый сахар', prices: { 10: 30, 30: 70, 50: 100 } },
+      { id: 'PL-08', name: 'YSL Libre', cat: 'female', notes: 'Лаванда, мандарин, жасмин, мадагаскарская ваниль, амбра', prices: { 10: 30, 30: 70, 50: 100 } },
+      { id: 'PL-09', name: 'MFK Baccarat Rouge 540', cat: 'unisex', notes: 'Шафран, жасмин, древесный янтарь, серая амбра, еловая смола', prices: { 10: 35, 30: 85, 50: 125 } }
+    ];
+
+    const activeVol = {};
+    AROMAS.forEach(a => activeVol[a.id] = 10);
+
+    let filterCat = 'all';
+    let cart = [];
+    let delivType = 'euro'; // 'euro' | 'bel' | 'mog'
+    let giftChoices = [];
+
+    // Autofill user data from Telegram
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      const u = tg.initDataUnsafe.user;
+      const nameStr = [u.first_name, u.last_name].filter(Boolean).join(' ');
+      if (nameStr) document.getElementById('inpFio').value = nameStr;
+      if (u.username) document.getElementById('inpContact').value = '@' + u.username;
+    }
+
+    function getGiftsPerBottle(vol) {
+      return vol === 10 ? 1 : (vol === 30 ? 2 : 3);
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById('catalogList');
+      const items = AROMAS.filter(a => filterCat === 'all' || a.cat === filterCat);
+
+      container.innerHTML = items.map(a => {
+        const v = activeVol[a.id];
+        const price = a.prices[v];
+        const gCount = getGiftsPerBottle(v);
+        return `
+          <div class="prod-card">
+            <div class="prod-row">
+              <div class="mini-flask">
+                <div class="mini-cap"></div>
+                <div class="mini-glass"><div class="mini-tag">${a.id}</div></div>
+              </div>
+              <div class="prod-info">
+                <div class="prod-code">${a.id} • Extrait de Parfum</div>
+                <div class="prod-name">${a.name}</div>
+                <div class="prod-notes">${a.notes}</div>
+              </div>
+            </div>
+            <div class="vol-switch">
+              ${[10, 30, 50].map(vol => `
+                <button class="v-btn ${v === vol ? 'active' : ''}" onclick="setCardVol('${a.id}', ${vol})">${vol} мл</button>
+              `).join('')}
+            </div>
+            <div class="prod-foot">
+              <div>
+                <div class="prod-price">${price} BYN</div>
+                <div class="prod-gift">+ ${gCount} ${gCount === 1 ? 'пробник' : 'пробника'} 1 мл в подарок</div>
+              </div>
+              <button class="btn-add" onclick="addCartItem('${a.id}')">В корзину</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setCardVol(id, vol) {
+      vibro('light');
+      activeVol[id] = vol;
+      renderCatalog();
+    }
+
+    function addCartItem(id) {
+      vibro('medium');
+      const aroma = AROMAS.find(x => x.id === id);
+      const vol = activeVol[id];
+      const found = cart.find(x => x.id === id && x.vol === vol);
+      if (found) found.qty++;
+      else cart.push({ id: aroma.id, name: aroma.name, vol, price: aroma.prices[vol], qty: 1 });
+      refreshCart();
+    }
+
+    function updateQty(index, delta) {
+      vibro('light');
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      refreshCart();
+    }
+
+    function chooseDeliv(type) {
+      vibro('light');
+      delivType = type;
+      document.getElementById('optEuro').classList.toggle('selected', type === 'euro');
+      document.getElementById('optBel').classList.toggle('selected', type === 'bel');
+      document.getElementById('optMog').classList.toggle('selected', type === 'mog');
+      document.querySelector('#optEuro input').checked = (type === 'euro');
+      document.querySelector('#optBel input').checked = (type === 'bel');
+      document.querySelector('#optMog input').checked = (type === 'mog');
+      refreshCart();
+    }
+
+    function refreshCart() {
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      const goodsTotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const giftsTotal = cart.reduce((s, x) => s + getGiftsPerBottle(x.vol) * x.qty, 0);
+
+      document.getElementById('topCartCount').textContent = totalQty;
+
+      const content = document.getElementById('cartContent');
+      if (cart.length === 0) {
+        content.innerHTML = '<p style="color:var(--muted); padding:10px 0;">Корзина пока пуста. Выберите аромат в каталоге.</p>';
+      } else {
+        content.innerHTML = cart.map((item, idx) => `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:600; font-size:13.5px;">${item.id} • ${item.name}</div>
+              <div style="font-size:11.5px; color:var(--muted);">${item.vol} мл × ${item.price} BYN</div>
+            </div>
+            <div class="qty-box">
+              <button onclick="updateQty(${idx}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Gifts selector
+      const giftBlock = document.getElementById('giftBlock');
+      if (giftsTotal > 0) {
+        giftBlock.style.display = 'block';
+        while (giftChoices.length < giftsTotal) giftChoices.push(`${AROMAS[0].id} • ${AROMAS[0].name}`);
+        if (giftChoices.length > giftsTotal) giftChoices = giftChoices.slice(0, giftsTotal);
+
+        document.getElementById('giftSelectList').innerHTML = Array.from({ length: giftsTotal }).map((_, i) => `
+          <select class="select-box" onchange="giftChoices[${i}] = this.value">
+            ${AROMAS.map(a => {
+              const val = `${a.id} • ${a.name}`;
+              return `<option value="${val}" ${giftChoices[i] === val ? 'selected' : ''}>Пробник #${i + 1}: ${val}</option>`;
+            }).join('')}
+          </select>
+        `).join('');
+      } else {
+        giftBlock.style.display = 'none';
+      }
+
+      // Delivery cost
+      const freeShip = totalQty >= 2;
+      let shipCost = 0;
+      if (totalQty > 0 && !freeShip) {
+        if (delivType === 'euro') shipCost = 6.34;
+        if (delivType === 'bel') shipCost = 5.52;
+      }
+
+      const finalSum = +(goodsTotal + shipCost).toFixed(2);
+      document.getElementById('modalTotalSum').textContent = `${finalSum} BYN`;
+    }
+
+    function openCart() {
+      vibro('light');
+      refreshCart();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').classList.remove('open');
+    }
+
+    function sendOrder() {
+      if (cart.length === 0) {
+        alert('Добавьте хотя бы один аромат в корзину.');
+        return;
+      }
+      const fio = document.getElementById('inpFio').value.trim();
+      const contact = document.getElementById('inpContact').value.trim();
+      const addr = document.getElementById('inpAddr').value.trim();
+
+      if (!fio || !contact || !addr) {
+        vibro('heavy');
+        alert('Пожалуйста, заполните все обязательные поля (*).');
+        return;
+      }
+
+      vibro('medium');
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      const goodsTotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const freeShip = totalQty >= 2;
+      let shipCost = 0;
+      let shipText = 'Самовывоз / передача в Могилеве — 0 BYN';
+
+      if (delivType === 'euro') {
+        shipCost = freeShip ? 0 : 6.34;
+        shipText = `Европочта — ${freeShip ? '0 BYN (Бесплатно от 2 шт.)' : '6,34 BYN'}`;
+      } else if (delivType === 'bel') {
+        shipCost = freeShip ? 0 : 5.52;
+        shipText = `Белпочта — ${freeShip ? '0 BYN (Бесплатно от 2 шт.)' : '5,52 BYN'}`;
+      }
+
+      const finalSum = +(goodsTotal + shipCost).toFixed(2);
+
+      let text = `🖤 ЗАКАЗ ИЗ MINI APP — PURE LAB\n\n`;
+      text += `Позиции:\n`;
+      cart.forEach((item, i) => {
+        text += `${i + 1}. ${item.id} ${item.name} (${item.vol} мл) × ${item.qty} шт. = ${item.price * item.qty} BYN\n`;
+      });
+
+      if (giftChoices.length > 0) {
+        text += `\n🎁 Подарочные пробники (1 мл):\n`;
+        giftChoices.forEach((g, i) => text += `— ${i + 1}: ${g}\n`);
+      }
+
+      text += `\n🚚 Доставка: ${shipText}\n`;
+      text += `💰 ИТОГО: ${finalSum} BYN\n\n`;
+      text += `👤 ФИО: ${fio}\n`;
+      text += `📱 Контакт: ${contact}\n`;
+      text += `📍 Адрес / отделение: ${addr}`;
+
+      const url = `https://t.me{encodeURIComponent(text)}`;
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, '_blank');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        vibro('light');
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterCat = btn.dataset.cat;
+        renderCatalog();
+      });
+    });
+
+    renderCatalog();
+  </script>
+</body>
+</html>
